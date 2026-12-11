@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-message: "If you use this software, please cite the manuscript below."
+message: "If you use this software, please cite it using the metadata below; the manuscript will be added once it has a DOI."
 title: "AlleleRank: peptide-to-allele ranking for HLA class I"
 type: software
 license: MIT
