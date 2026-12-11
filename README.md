@@ -2,7 +2,7 @@
 
 Peptide-to-allele ranking for HLA class I. Given one peptide, the model ranks 156 HLA class I alleles by how likely each is to present it. Code, derived tables and small result files for the manuscript:
 
-> *AlleleRank: peptide-to-allele ranking for HLA class I, where a ranking loss learns allele information without a count prior*
+> *AlleleRank: peptide-to-allele ranking of HLA class I alleles with a softmax ranking loss on eluted-ligand data*
 > (Bioinformatics Advances submission; see `CITATION.cff`).
 
 **Model weights and score files:** archived on Zenodo, https://doi.org/10.5281/zenodo.25011536 (18 files, MIT licence).
