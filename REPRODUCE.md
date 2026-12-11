@@ -52,3 +52,7 @@ Further commands, rebuilt from the arguments saved in each run's `run_<tag>.json
 - `rank_eval_whole.py` takes a peptide's known alleles from the whole table, any split, and also records the multi-allele share. It writes `rescore_pp_whole/` and `rescore_rank_whole.csv`, which `cv_weighted_full.py`, `cv_prior_effect.py`, `plain5.py` and `prior5.py` read for the five-fold comparisons.
 - `rank_test_all.py` scores all 31,959 test peptides and writes `testall_<tag>.npz`; `rank_test.py` summarises those files.
 - Test scoring (`rank_test_all.py`) takes a peptide's known alleles from its positive HLA labels in the validation and test splits together.
+
+## Checks made so far
+
+On 11 December 2026 every script file named in this document was confirmed to exist in the repository (file names only). No script was re-run for this check, so the rows marked "inferred" remain unconfirmed until the authors run them.

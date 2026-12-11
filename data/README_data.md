@@ -35,3 +35,20 @@ Model weights (`model_*.pt`), per-peptide score files (`*.npz`), per-peptide pre
 
 ## Counts
 Split counts are written to `results/splits_report.txt` by `build_splits.py`; compare them with Table 1 of the manuscript.
+
+## Further MUNIS test files (Mendeley Data release, not redistributed)
+
+Downloaded by the authors from the MUNIS Mendeley Data release (doi 10.17632/5w2zg5jn27.1) together with `el_train.csv` and `el_test.csv`. They are not committed, in line with the data policy above. `scripts/stage12_report.py` takes them as its default `--test_files`; they are not used in the main tables of the manuscript. The Mendeley file list was not checked by the repository maintainers at release time.
+
+| File | Rows | Extra columns |
+|---|---|---|
+| `flu_a02_test.csv` | 34,915 | label, immunogenic |
+| `flu_a11_a_test.csv` | 45,797 | label, immunogenic |
+| `flu_a11_b_test.csv` | 44,270 | label, immunogenic |
+| `flu_a24_a_test.csv` | 36,492 | label, immunogenic |
+| `flu_a24_b_test.csv` | 43,512 | label, immunogenic |
+| `hiv_test.csv` | 488 | frequency, group |
+| `elispot_test.csv` | 3,248 | count, patient |
+| `stability_test.csv` | 403 | label |
+
+Rows are table rows, not unique peptides. All files share the columns `mhc, pep, prot, left, right`.
