@@ -52,3 +52,7 @@ Downloaded by the authors from the MUNIS Mendeley Data release (doi 10.17632/5w2
 | `stability_test.csv` | 403 | label |
 
 Rows are table rows, not unique peptides. All files share the columns `mhc, pep, prot, left, right`.
+
+## ARDisplay-I scores (not shared)
+
+`results/ard_scores.npy`, the merged ARDisplay-I scores, is not part of this repository or of the Zenodo deposit. ARDisplay-I (Ardigen) is used under its academic non-commercial licence, which does not allow redistribution, so the scores are not republished. Anyone who holds their own licence can regenerate them with `scripts/ard_run.py`; the steps are in `REPRODUCE.md`. Scripts and sampling rules for the comparison are included.
