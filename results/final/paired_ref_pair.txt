@@ -1,0 +1,115 @@
+pooled over folds, 2000 peptides per fold requested; 95% bootstrap CI over peptides (1000 resamples)
+
+final_rank_s0  (peptides 2000)
+              mrr: 0.653 (0.637-0.669)   [model]
+        mrr_prior: 0.640 (0.622-0.658)   [model + prior]
+             top1: 0.527 (0.505-0.547)   [model]
+       top1_prior: 0.511 (0.490-0.533)   [model + prior]
+             top5: 0.810 (0.793-0.827)   [model]
+       top5_prior: 0.801 (0.784-0.819)   [model + prior]
+          recall5: 0.777 (0.759-0.794)   [model]
+    recall5_prior: 0.767 (0.749-0.783)   [model + prior]
+full_noflank_rank_s0  (peptides 2000)
+              mrr: 0.712 (0.696-0.728)   [model]
+        mrr_prior: 0.697 (0.681-0.712)   [model + prior]
+             top1: 0.590 (0.569-0.611)   [model]
+       top1_prior: 0.568 (0.546-0.589)   [model + prior]
+             top5: 0.868 (0.854-0.883)   [model]
+       top5_prior: 0.859 (0.843-0.874)   [model + prior]
+          recall5: 0.844 (0.829-0.858)   [model]
+    recall5_prior: 0.834 (0.819-0.849)   [model + prior]
+full_noflank_rank_s2  (peptides 2000)
+              mrr: 0.716 (0.700-0.732)   [model]
+        mrr_prior: 0.702 (0.687-0.718)   [model + prior]
+             top1: 0.590 (0.569-0.611)   [model]
+       top1_prior: 0.575 (0.554-0.598)   [model + prior]
+             top5: 0.886 (0.873-0.899)   [model]
+       top5_prior: 0.871 (0.856-0.884)   [model + prior]
+          recall5: 0.860 (0.846-0.874)   [model]
+    recall5_prior: 0.842 (0.826-0.857)   [model + prior]
+full_pair_s0  (peptides 2000)
+              mrr: 0.525 (0.509-0.544)   [model]
+        mrr_prior: 0.692 (0.676-0.710)   [model + prior]
+             top1: 0.366 (0.344-0.387)   [model]
+       top1_prior: 0.572 (0.549-0.594)   [model + prior]
+             top5: 0.726 (0.707-0.744)   [model]
+       top5_prior: 0.848 (0.834-0.863)   [model + prior]
+          recall5: 0.689 (0.670-0.709)   [model]
+    recall5_prior: 0.817 (0.801-0.832)   [model + prior]
+full_rank_s0  (peptides 2000)
+              mrr: 0.713 (0.697-0.729)   [model]
+        mrr_prior: 0.709 (0.693-0.723)   [model + prior]
+             top1: 0.589 (0.568-0.612)   [model]
+       top1_prior: 0.582 (0.558-0.601)   [model + prior]
+             top5: 0.875 (0.861-0.889)   [model]
+       top5_prior: 0.869 (0.854-0.885)   [model + prior]
+          recall5: 0.853 (0.838-0.869)   [model]
+    recall5_prior: 0.843 (0.827-0.857)   [model + prior]
+full_rank_s1  (peptides 2000)
+              mrr: 0.725 (0.709-0.741)   [model]
+        mrr_prior: 0.703 (0.686-0.720)   [model + prior]
+             top1: 0.609 (0.589-0.633)   [model]
+       top1_prior: 0.577 (0.553-0.599)   [model + prior]
+             top5: 0.870 (0.854-0.884)   [model]
+       top5_prior: 0.861 (0.845-0.876)   [model + prior]
+          recall5: 0.843 (0.828-0.857)   [model]
+    recall5_prior: 0.826 (0.810-0.842)   [model + prior]
+full_rank_s2  (peptides 2000)
+              mrr: 0.729 (0.714-0.746)   [model]
+        mrr_prior: 0.714 (0.698-0.730)   [model + prior]
+             top1: 0.615 (0.593-0.636)   [model]
+       top1_prior: 0.593 (0.572-0.614)   [model + prior]
+             top5: 0.883 (0.869-0.897)   [model]
+       top5_prior: 0.876 (0.862-0.891)   [model + prior]
+          recall5: 0.860 (0.846-0.875)   [model]
+    recall5_prior: 0.852 (0.836-0.868)   [model + prior]
+
+paired differences against full_pair_s0 (same fold and peptide; bootstrap over peptides)
+final_rank_s0            mrr: +0.1281 (+0.1094 to +0.1479)   n=2000
+final_rank_s0      mrr_prior: -0.0518 (-0.0692 to -0.0361)   n=2000
+final_rank_s0           top1: +0.1615 (+0.1350 to +0.1890)   n=2000
+final_rank_s0     top1_prior: -0.0600 (-0.0825 to -0.0380)   n=2000
+final_rank_s0           top5: +0.0850 (+0.0660 to +0.1025)   n=2000
+final_rank_s0     top5_prior: -0.0470 (-0.0645 to -0.0305)   n=2000
+final_rank_s0        recall5: +0.0878 (+0.0680 to +0.1063)   n=2000
+final_rank_s0  recall5_prior: -0.0502 (-0.0677 to -0.0330)   n=2000
+full_noflank_rank_s0            mrr: +0.1871 (+0.1692 to +0.2043)   n=2000
+full_noflank_rank_s0      mrr_prior: +0.0047 (-0.0091 to +0.0188)   n=2000
+full_noflank_rank_s0           top1: +0.2235 (+0.1995 to +0.2495)   n=2000
+full_noflank_rank_s0     top1_prior: -0.0035 (-0.0235 to +0.0190)   n=2000
+full_noflank_rank_s0           top5: +0.1420 (+0.1240 to +0.1610)   n=2000
+full_noflank_rank_s0     top5_prior: +0.0110 (-0.0035 to +0.0260)   n=2000
+full_noflank_rank_s0        recall5: +0.1542 (+0.1359 to +0.1732)   n=2000
+full_noflank_rank_s0  recall5_prior: +0.0176 (+0.0023 to +0.0332)   n=2000
+full_noflank_rank_s2            mrr: +0.1932 (+0.1168 to +0.2620)   n=126
+full_noflank_rank_s2      mrr_prior: +0.0287 (-0.0302 to +0.0852)   n=126
+full_noflank_rank_s2           top1: +0.2302 (+0.1270 to +0.3333)   n=126
+full_noflank_rank_s2     top1_prior: +0.0397 (-0.0476 to +0.1270)   n=126
+full_noflank_rank_s2           top5: +0.1587 (+0.0794 to +0.2302)   n=126
+full_noflank_rank_s2     top5_prior: +0.0079 (-0.0476 to +0.0558)   n=126
+full_noflank_rank_s2        recall5: +0.1733 (+0.0939 to +0.2474)   n=126
+full_noflank_rank_s2  recall5_prior: +0.0185 (-0.0450 to +0.0754)   n=126
+full_rank_s0            mrr: +0.1881 (+0.1710 to +0.2053)   n=2000
+full_rank_s0      mrr_prior: +0.0165 (+0.0024 to +0.0294)   n=2000
+full_rank_s0           top1: +0.2225 (+0.1950 to +0.2495)   n=2000
+full_rank_s0     top1_prior: +0.0100 (-0.0095 to +0.0300)   n=2000
+full_rank_s0           top5: +0.1495 (+0.1315 to +0.1690)   n=2000
+full_rank_s0     top5_prior: +0.0210 (+0.0065 to +0.0345)   n=2000
+full_rank_s0        recall5: +0.1634 (+0.1451 to +0.1803)   n=2000
+full_rank_s0  recall5_prior: +0.0259 (+0.0122 to +0.0394)   n=2000
+full_rank_s1            mrr: +0.2074 (+0.1332 to +0.2813)   n=125
+full_rank_s1      mrr_prior: -0.0455 (-0.1038 to +0.0123)   n=125
+full_rank_s1           top1: +0.2560 (+0.1520 to +0.3680)   n=125
+full_rank_s1     top1_prior: -0.0800 (-0.1680 to +0.0160)   n=125
+full_rank_s1           top5: +0.1600 (+0.0800 to +0.2400)   n=125
+full_rank_s1     top5_prior: +0.0240 (-0.0240 to +0.0720)   n=125
+full_rank_s1        recall5: +0.1573 (+0.0787 to +0.2333)   n=125
+full_rank_s1  recall5_prior: +0.0093 (-0.0414 to +0.0627)   n=125
+full_rank_s2            mrr: +0.1834 (+0.1101 to +0.2554)   n=126
+full_rank_s2      mrr_prior: +0.0223 (-0.0295 to +0.0775)   n=126
+full_rank_s2           top1: +0.2222 (+0.1190 to +0.3175)   n=126
+full_rank_s2     top1_prior: +0.0317 (-0.0556 to +0.1270)   n=126
+full_rank_s2           top5: +0.1349 (+0.0635 to +0.2063)   n=126
+full_rank_s2     top5_prior: +0.0079 (-0.0397 to +0.0635)   n=126
+full_rank_s2        recall5: +0.1336 (+0.0582 to +0.2143)   n=126
+full_rank_s2  recall5_prior: +0.0106 (-0.0437 to +0.0701)   n=126

@@ -1,0 +1,25 @@
+TABLE S4 targets: random init sens .7585 spec .7811 acc .7783 mcc .3879 auc .8514 | Ankh sens .6448 spec .5563 acc .5669 mcc .1303 auc .6116
+
+mcnn_all.csv.bak_e35f0 ['fzank_r', 'epoch', '0', 'val', '0.79109', '0.56458', '0.59156', '0.23064', '0.69502', '']
+mcnn_all.csv.bak_e35f0 ['fzank_r', 'best_va', '0', 'val', '0.79109', '0.56458', '0.59156', '0.23064', '0.69502', '0.06753']
+mcnn_all.csv.bak_e35f0 ['fzank_r', 'epoch', '0', 'val', '0.49842', '0.54795', '0.54214', '0.02996', '0.52820', '']
+mcnn_all.csv.bak_e35f0 ['fzank_r', 'best_va', '0', 'val', '0.49842', '0.54795', '0.54214', '0.02996', '0.52820', '0.04970']
+all.csv.old_1796181868 ['fzank_r', 'epoch', '0', 'val', '0.79109', '0.56458', '0.59156', '0.23064', '0.69502', '']
+all.csv.old_1796181868 ['fzank_r', 'best_va', '0', 'val', '0.79109', '0.56458', '0.59156', '0.23064', '0.69502', '0.06753']
+all.csv.old_1796181868 ['fzank_r', 'epoch', '0', 'val', '0.49842', '0.54795', '0.54214', '0.02996', '0.52820', '']
+all.csv.old_1796181868 ['fzank_r', 'best_va', '0', 'val', '0.49842', '0.54795', '0.54214', '0.02996', '0.52820', '0.04970']
+all.csv.old_1796277334 ['r8_rank', 'epoch', '0', 'val', '0.75088', '0.80506', '0.79861', '0.40994', '0.86385', '']
+all.csv.old_1796277334 ['r8_rank', 'best_va', '0', 'val', '0.75088', '0.80506', '0.79861', '0.40994', '0.86385', '0.48371']
+all.csv.old_1796277334 ['r8_rank', 'epoch', '0', 'val', '0.76607', '0.75699', '0.75806', '0.36589', '0.83881', '']
+all.csv.old_1796277334 ['r8_rank', 'best_va', '0', 'val', '0.76607', '0.75699', '0.75806', '0.36589', '0.83881', '0.52051']
+
+rank-loss tags with MCNN in cmp/final (candidates for the 8M ranking row):
+  final final_rank_s0 mcnn= 1 esm= esm2_t6_8M_UR50D epochs= 1 max_train= 500000 mcc= 0.4808
+  final final_rank_s1 mcnn= 1 esm= esm2_t6_8M_UR50D epochs= 1 max_train= 500000 mcc= 0.3998
+  final final_rank_s2 mcnn= 1 esm= esm2_t6_8M_UR50D epochs= 1 max_train= 500000 mcc= 0.4736
+  final full_rank_s0 mcnn= 1 esm= esm2_t6_8M_UR50D epochs= 1 max_train= 0 mcc= 0.5671
+  final full_rank_s1 mcnn= 1 esm= esm2_t6_8M_UR50D epochs= 1 max_train= 0 mcc= 0.4345
+  final full_rank_s2 mcnn= 1 esm= esm2_t6_8M_UR50D epochs= 1 max_train= 0 mcc= 0.5327
+  final full_noflank_rank_s0 mcnn= 1 esm= esm2_t6_8M_UR50D epochs= 1 max_train= 0 mcc= 0.4783
+  final full_noflank_rank_s2 mcnn= 1 esm= esm2_t6_8M_UR50D epochs= 1 max_train= 0 mcc= 0.4352
+  final full_noflank_rank_s1 mcnn= 1 esm= esm2_t6_8M_UR50D epochs= 1 max_train= 0 mcc= 0.5492

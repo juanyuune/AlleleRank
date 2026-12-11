@@ -1,0 +1,5 @@
+training positive HLA peptides: 286961 (similarity audit reports 286961)
+test peptides 31959, multi-allele 5498 (0.172); sharing an 8-mer with a training positive: 6530 (20.4%)
+no shared 8-mer  n= 25429  weighted MRR 0.7173 (0.7134-0.7217)
+shared 8-mer     n=  6530  weighted MRR 0.6969 (0.6889-0.7050)
+all              n= 31959  weighted MRR 0.7131 (0.7094-0.7165)

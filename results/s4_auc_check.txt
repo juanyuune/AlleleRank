@@ -1,0 +1,8 @@
+s4_h500          AUC mean 0.9682 (table 0.9682) SD 0.0013 (table 0.0013) copies_agree=True
+l_rank           AUC mean 0.8843 (table 0.8843) SD 0.0195 (table 0.0195) copies_agree=True
+nomcnn_rank      AUC mean 0.8937 (table 0.8937) SD 0.0160 (table 0.0160) copies_agree=True
+r8_rank_esmrand  AUC mean 0.8513 (table 0.8514) SD 0.0177 (table 0.0177) copies_agree=True
+e35_rank         AUC mean 0.8693 (table 0.8693) SD 0.0148 (table 0.0148) copies_agree=True
+fz8_rank         AUC mean 0.6638 (table 0.6638) SD 0.0081 (table 0.0081) copies_agree=True
+fz35_rank        AUC mean 0.6384 (table 0.6384) SD 0.0007 (table 0.0007) copies_agree=True
+fzank_rank       AUC mean 0.6116 (table 0.6116) SD 0.1180 (table 0.1180) copies_agree=True

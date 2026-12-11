@@ -1,0 +1,29 @@
+bound 16.118095550958316
+keys ['S', 'peptides', 'alleles', 'n_known', 'mrr', 'hit1', 'hit5', 'hit10']
+
+seed 0: shape (31959, 156)
+  share at upper bound 0.0000, lower bound 0.3955
+  clipped-high alleles per peptide: mean 0.0, median 0, max 0; peptides with >=1: 0.000
+  peptides whose top score is at the bound: 0.0000
+  peptides with >=2 alleles at the bound (a top tie): 0.0000
+  alleles most often at bound (col index: share): [(0, 0.0), (100, 0.0), (101, 0.0), (102, 0.0), (103, 0.0)]
+  alleles never at bound: 156 of 156
+  distinct values among clipped scores: 0
+
+seed 1: shape (31959, 156)
+  share at upper bound 0.0000, lower bound 0.0001
+  clipped-high alleles per peptide: mean 0.0, median 0, max 0; peptides with >=1: 0.000
+  peptides whose top score is at the bound: 0.0000
+  peptides with >=2 alleles at the bound (a top tie): 0.0000
+  alleles most often at bound (col index: share): [(0, 0.0), (100, 0.0), (101, 0.0), (102, 0.0), (103, 0.0)]
+  alleles never at bound: 156 of 156
+  distinct values among clipped scores: 0
+
+seed 2: shape (31959, 156)
+  share at upper bound 0.0000, lower bound 0.0014
+  clipped-high alleles per peptide: mean 0.0, median 0, max 0; peptides with >=1: 0.000
+  peptides whose top score is at the bound: 0.0000
+  peptides with >=2 alleles at the bound (a top tie): 0.0000
+  alleles most often at bound (col index: share): [(0, 0.0), (100, 0.0), (101, 0.0), (102, 0.0), (103, 0.0)]
+  alleles never at bound: 156 of 156
+  distinct values among clipped scores: 0

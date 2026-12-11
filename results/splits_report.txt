@@ -1,0 +1,28 @@
+empty prot rows: 12  empty left: 21058  empty right: 29501
+rows read 4307898
+(allele,peptide) pairs with conflicting labels: 286
+duplicate (allele,peptide) rows removed: 17452
+val/test rows dropped because the peptide is also in train: 45854
+
+## split x label
+label        0       1
+split                 
+test    359620   47731
+train  2958848  469046
+val     362138   47209
+
+## proteins per split {'test': 64205, 'train': 517569, 'val': 64685}
+
+## split x label x prot_has_pos
+label                     0       1
+split prot_has_pos                 
+test  0              323841       0
+      1               35779   47731
+train 0             2647602       0
+      1              311246  469046
+val   0              326028       0
+      1               36110   47209
+
+## fraction HLA rows per split {'test': 0.8615714703044794, 'train': 0.8666367746493912, 'val': 0.863736634200324}
+
+## length-only baseline on protein-disjoint test: AUC 0.7573006186589137  prevalence 0.11717413238214709

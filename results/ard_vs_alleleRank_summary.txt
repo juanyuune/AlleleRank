@@ -1,0 +1,24 @@
+W from rank_m500_prot.json 0.17203 | share in all test peptides 0.17203
+3000 peptides (535 multi, 2465 single); 1698 source proteins; 95% intervals resample source proteins (2000), no seed variance
+full_noflank_rank_s0: weighted MRR (expected-rank rule) 0.7295 | stored-mrr check: max diff 0.25, peptides differing >1e-9: 65, mean tie-group size 1.15
+full_noflank_rank_s1: weighted MRR (expected-rank rule) 0.7351 | stored-mrr check: max diff 0.25, peptides differing >1e-9: 58, mean tie-group size 1.02
+full_noflank_rank_s2: weighted MRR (expected-rank rule) 0.7239 | stored-mrr check: max diff 0.25, peptides differing >1e-9: 57, mean tie-group size 1.02
+
+AlleleRank (mean of 3 seeds, expected rule): 0.730 (0.717-0.742)
+ARDisplay-I (expected ties): 0.593 (0.578-0.609)
+ARDisplay-I (optimistic ties): 0.644 (0.631-0.659)
+ARDisplay-I (pessimistic ties): 0.584 (0.569-0.600)
+
+MRR by stratum   multi / single
+   AlleleRank  0.834 / 0.708
+   ARD expected    0.670 / 0.577
+   ARD optimistic  0.701 / 0.633
+   ARD pessimistic 0.662 / 0.568
+
+paired differences in weighted MRR (AlleleRank - ARDisplay-I; same peptides; protein bootstrap)
+   vs ARD expected    +0.1363 (+0.1201 to +0.1516)
+   vs ARD optimistic  +0.0851 (+0.0686 to +0.1014)
+   vs ARD pessimistic +0.1454 (+0.1292 to +0.1610)
+
+ties in ARDisplay-I: best known allele scored exactly 0.0 for 0.108 of peptides; mean tie-group size 16.8
+Ground truth is incomplete, so every value is a lower bound.

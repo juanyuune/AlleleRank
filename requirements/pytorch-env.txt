@@ -1,0 +1,9 @@
+# Environment that produced the AlleleRank results (training, ranking, evaluation). Python 3.11.15; PyTorch built for CUDA 13.0.
+# Direct dependencies only. The full freeze of the original environment is in requirements/locks/.
+numpy==2.0.2
+pandas==2.3.3
+scikit-learn==1.9.0
+torch==2.13.0
+transformers==4.48.1  # pulled in by ankh; pinned because it affects the Ankh comparison
+ankh==1.10.0
+fair-esm @ git+https://github.com/facebookresearch/esm.git@2b369911bb5b4b0dda914521b9475cad1656b2ac

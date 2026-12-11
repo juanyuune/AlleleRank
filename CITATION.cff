@@ -1,0 +1,31 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite the manuscript below."
+title: "AlleleRank: peptide-to-allele ranking for HLA class I"
+type: software
+license: MIT
+repository-code: "https://github.com/juanyuune/AlleleRank"
+authors:
+  # Order and name splitting follow the current manuscript draft; the authors must confirm both.
+  - family-names: "Yuune"
+    given-names: "Juan Peter Timothy"
+    affiliation: "Department of Computer Science and Engineering, Yuan Ze University, Chung-Li, Taiwan"
+  - family-names: "Le"
+    given-names: "Van The"
+    affiliation: "Graduate Program in Biomedical Informatics, Yuan Ze University, Chung-Li, Taiwan"
+  - family-names: "Nguyen"
+    given-names: "Dinh-Quy"
+    affiliation: "Department of Computer Science and Engineering, Yuan Ze University, Chung-Li, Taiwan"
+  - family-names: "Nguyen"
+    given-names: "Duc-Loc"
+    affiliation: "Department of Computer Science and Engineering, Yuan Ze University, Chung-Li, Taiwan"
+  - family-names: "Ou"
+    given-names: "Yu-Yen"
+    affiliation: "Department of Computer Science and Engineering, Yuan Ze University, Chung-Li, Taiwan"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25011536"
+    description: "Model weights and test-set score files (Zenodo, version v1)"
+  - type: doi
+    value: "10.5281/zenodo.25011535"
+    description: "All versions of the Zenodo record"
+# The manuscript (preferred-citation) is not listed yet: it has no DOI.

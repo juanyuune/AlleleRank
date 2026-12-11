@@ -1,0 +1,27 @@
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.venv/
+venv/
+.env
+*.bak*
+# third-party tools and weights are not redistributed
+tools/
+ardisplay-i/
+# large, regenerable artefacts (small shipped result files are .npy/.npz/.json/.csv and stay tracked)
+*.pt
+*.pth
+*.ckpt
+*.h5
+embeddings/
+checkpoints/
+# raw downloads; the fetch script regenerates them
+data/raw/
+# local virtual environments
+envs/
+# source tables are downloaded, never committed
+data/*.csv
+data/*.csv.gz
+# held back until Ardigen confirms that sharing ARDisplay-I predictions is allowed
+results/ard_scores.npy
+.pytest_cache/

@@ -1,0 +1,27 @@
+seeds ['full_noflank_rank_s0', 'full_noflank_rank_s1', 'full_noflank_rank_s2']; test peptides 31959; alleles 156
+overall MRR: model 0.7131, prior 0.2429 (compare the prior with the value in Table 13)
+
+MUNIS test set, by locus of the known alleles (intervals: bootstrap over source proteins)
+  group             n   MRR model [95% CI]         MRR prior   model - prior [95% CI]      alleles / share of train positives
+  A              9979   0.7303 [0.7202,0.7394]      0.1979   +0.5324 [+0.5233,+0.5412]   42 alleles,  32.1% of train positives
+  B             17047   0.7459 [0.7398,0.7522]      0.3019   +0.4440 [+0.4305,+0.4575]   89 alleles,  53.5% of train positives
+  C              3309   0.4817 [0.4666,0.4963]      0.0436   +0.4381 [+0.4232,+0.4522]   25 alleles,  14.3% of train positives
+  multi-locus    1624   0.7355 [0.7120,0.7598]      0.3059   +0.4297 [+0.4053,+0.4524]  
+  Peptides per locus (all known alleles in one gene) and share of the test set: {'A': '9979 (31.2%)', 'B': '17047 (53.3%)', 'C': '3309 (10.4%)', 'multi-locus': '1624 (5.1%)'}
+
+IEDB T-cell table, subset 'all' (n = 11523; intervals: bootstrap over peptides)
+  group             n   MRR model [95% CI]         MRR prior   model - prior [95% CI]      
+  A              7680   0.7743 [0.7671,0.7814]      0.3545   +0.4198 [+0.4132,+0.4262]  
+  B              2945   0.5398 [0.5259,0.5528]      0.1575   +0.3823 [+0.3692,+0.3953]  
+  C               554   0.2383 [0.2166,0.2593]      0.0265   +0.2118 [+0.1902,+0.2342]  
+  multi-locus     344   0.6526 [0.6158,0.6888]      0.3355   +0.3171 [+0.2816,+0.3521]  
+
+IEDB T-cell table, subset 'strict' (n = 4314; intervals: bootstrap over peptides)
+  group             n   MRR model [95% CI]         MRR prior   model - prior [95% CI]      
+  A              2760   0.7446 [0.7327,0.7563]      0.3396   +0.4050 [+0.3936,+0.4165]  
+  B              1121   0.5682 [0.5462,0.5914]      0.1794   +0.3888 [+0.3686,+0.4103]  
+  C               300   0.2298 [0.2004,0.2601]      0.0234   +0.2064 [+0.1769,+0.2355]  
+  multi-locus     133   0.6125 [0.5540,0.6702]      0.3714   +0.2411 [+0.1826,+0.3000]  
+
+Notes: a peptide counts in a locus group only if all its known alleles are in that gene; the prior is the training-count ranking;
+all values are lower bounds because untested alleles are not labelled.
