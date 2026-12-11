@@ -1,0 +1,79 @@
+2000 peptides, multi-allele share in sample 0.140; weighted so that multi share = 0.172
+
+levels (mean, 95% CI over peptides)
+  rank, mean of seeds full_rank_s0,full_rank_s1,full_rank_s2
+          mrr: 0.7170 (0.7021-0.7302)
+         top1: 0.5949 (0.5755-0.6126)
+         top5: 0.8752 (0.8625-0.8873)
+      recall5: 0.8458 (0.8321-0.8581)
+  rank + prior
+          mrr: 0.7048 (0.6895-0.7187)
+         top1: 0.5778 (0.5574-0.5962)
+         top5: 0.8698 (0.8571-0.8820)
+      recall5: 0.8355 (0.8215-0.8482)
+  pair-wise, mean of seeds full_pair_s0,full_pair_s1,full_pair_s2
+          mrr: 0.5267 (0.5124-0.5407)
+         top1: 0.3644 (0.3478-0.3813)
+         top5: 0.7359 (0.7197-0.7517)
+      recall5: 0.6915 (0.6745-0.7082)
+  pair-wise + prior
+          mrr: 0.6869 (0.6727-0.7011)
+         top1: 0.5631 (0.5448-0.5811)
+         top5: 0.8496 (0.8359-0.8624)
+      recall5: 0.8116 (0.7976-0.8257)
+
+A  rank (mean of seeds) minus pair-wise + prior (mean of seeds)   [rule (iv)]
+        mrr: +0.0301 (+0.0212 to +0.0390)  [above 0]
+       top1: +0.0318 (+0.0190 to +0.0451)  [above 0]
+       top5: +0.0257 (+0.0167 to +0.0340)  [above 0]
+    recall5: +0.0342 (+0.0250 to +0.0429)  [above 0]
+
+B  rank (mean of seeds) minus pair-wise alone     [loss effect]
+        mrr: +0.1903 (+0.1775 to +0.2034)  [above 0]
+       top1: +0.2305 (+0.2125 to +0.2495)  [above 0]
+       top5: +0.1394 (+0.1258 to +0.1526)  [above 0]
+    recall5: +0.1543 (+0.1409 to +0.1677)  [above 0]
+
+C  full_rank_s0 minus pair-wise + prior (mean of seeds)
+        mrr: +0.0310 (+0.0212 to +0.0414)  [above 0]
+       top1: +0.0307 (+0.0149 to +0.0473)  [above 0]
+       top5: +0.0284 (+0.0172 to +0.0391)  [above 0]
+    recall5: +0.0390 (+0.0275 to +0.0501)  [above 0]
+
+C  full_rank_s1 minus pair-wise + prior (mean of seeds)
+        mrr: +0.0219 (+0.0108 to +0.0328)  [above 0]
+       top1: +0.0178 (+0.0008 to +0.0350)  [above 0]
+       top5: +0.0255 (+0.0148 to +0.0367)  [above 0]
+    recall5: +0.0321 (+0.0208 to +0.0446)  [above 0]
+
+C  full_rank_s2 minus pair-wise + prior (mean of seeds)
+        mrr: +0.0375 (+0.0269 to +0.0487)  [above 0]
+       top1: +0.0468 (+0.0301 to +0.0641)  [above 0]
+       top5: +0.0231 (+0.0123 to +0.0334)  [above 0]
+    recall5: +0.0315 (+0.0203 to +0.0423)  [above 0]
+
+C' rank (mean of seeds) minus full_pair_s0 + prior
+        mrr: +0.0207 (+0.0094 to +0.0317)  [above 0]
+       top1: +0.0186 (+0.0021 to +0.0347)  [above 0]
+       top5: +0.0239 (+0.0129 to +0.0350)  [above 0]
+    recall5: +0.0330 (+0.0206 to +0.0446)  [above 0]
+
+C' rank (mean of seeds) minus full_pair_s1 + prior
+        mrr: +0.0350 (+0.0237 to +0.0465)  [above 0]
+       top1: +0.0410 (+0.0246 to +0.0578)  [above 0]
+       top5: +0.0276 (+0.0158 to +0.0393)  [above 0]
+    recall5: +0.0372 (+0.0249 to +0.0495)  [above 0]
+
+C' rank (mean of seeds) minus full_pair_s2 + prior
+        mrr: +0.0347 (+0.0225 to +0.0469)  [above 0]
+       top1: +0.0357 (+0.0176 to +0.0538)  [above 0]
+       top5: +0.0254 (+0.0140 to +0.0373)  [above 0]
+    recall5: +0.0324 (+0.0204 to +0.0443)  [above 0]
+
+D  rank + prior minus rank (mean of seeds)  [negative = prior hurts]
+        mrr: -0.0122 (-0.0172 to -0.0076)  [below 0]
+       top1: -0.0171 (-0.0255 to -0.0095)  [below 0]
+       top5: -0.0055 (-0.0110 to -0.0000)  [below 0]
+    recall5: -0.0103 (-0.0161 to -0.0046)  [below 0]
+
+Note: intervals reflect peptide sampling only, not seed-to-seed variation; seeds differ by about 0.01-0.02 MRR.

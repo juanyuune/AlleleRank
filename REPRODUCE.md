@@ -56,3 +56,9 @@ Further commands, rebuilt from the arguments saved in each run's `run_<tag>.json
 ## Checks made so far
 
 On 11 December 2026 every script file named in this document was confirmed to exist in the repository (file names only). No script was re-run for this check, so the rows marked "inferred" remain unconfirmed until the authors run them.
+
+## Where the per-peptide score files live
+
+The repository holds derived tables and summary outputs only. The per-peptide score files (`testall_*.npz`) and the model checkpoints (`model_*.pt`) are in the Zenodo deposit (doi 10.5281/zenodo.25011536). The rescoring tables written by `rank_eval.py` (`rescore_rank.csv`, `rescore_pp/`) are not in the repository or in the deposit; rerun `rank_eval.py` to regenerate them. Scripts that read `results/final/testall_*.npz` need the file from Zenodo placed there first.
+
+`results/final/paired_final.txt` is the paired comparison on a sample of 2,000 validation peptides, in which 14.0% of the peptides have more than one known allele; its means are unweighted. `paired_final_w0172_full_rank.txt` and `paired_final_w0172_full_noflank_rank.txt` repeat the comparison for the full-data models on the same peptides, weighted so that the multi-allele share is 0.172, the share among the test peptides (`paired_final_v2.py --w_multi 0.172`). Their section D MRR differences are the values in Supplementary Table S1.
