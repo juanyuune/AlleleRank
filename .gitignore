@@ -25,3 +25,8 @@ data/*.csv.gz
 # held back until Ardigen confirms that sharing ARDisplay-I predictions is allowed
 results/ard_scores.npy
 .pytest_cache/
+# MUNIS-derived peptide lists are not redistributed; download the MUNIS tables and regenerate
+derived/netmhcpan_subsets_munis_test.csv
+results/rankscores_m500_prot.npz
+results/ard_sample.csv
+results/ard_ties_sample_meta.json
