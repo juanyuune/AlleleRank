@@ -14,4 +14,4 @@ Purpose: describe how AlleleRank and ARDisplay-I are compared. Nothing here was 
 10. Licence: ARDisplay-I is used under its academic non-commercial licence. Attribution in the text: "Ardigen ARDisplay-I", version v1.0.0, https://huggingface.co/ardigen/ardisplay-i, with a citation to the published paper. The model is not included in the repository.
 11. NetMHCpan-4.2 was not compared; its licence requires written consent to publish benchmark results.
 
-10. Sample: results/ard_sample.csv (columns idx, pep, len, n_known), drawn with numpy default_rng(seed 20261209) without replacement, sorted by index, from the 28,117 test peptides of 8-11 residues; script scripts/ard_make_sample.py.
+12. Sample: results/ard_sample.csv (columns idx, pep, len, n_known), drawn with numpy default_rng(seed 20261209) without replacement, sorted by index, from the 28,117 test peptides of 8-11 residues; script scripts/ard_make_sample.py.
