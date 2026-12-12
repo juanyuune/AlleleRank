@@ -1,0 +1,26 @@
+31959 test peptides: single 26461, multi one locus 3874, multi cross-locus 1624 (Table 6 says 1,624); true multi-allele share 0.172
+
+A. groups (plain means inside each group)
+single-allele                          n  26461  AlleleRank 0.693 (0.687-0.699)  count prior 0.237 (0.230-0.246)  diff +0.456 (+0.447 to +0.464)
+multi-allele, one locus                n   3874  AlleleRank 0.841 (0.832-0.850)  count prior 0.253 (0.237-0.272)  diff +0.587 (+0.569 to +0.603)
+multi-allele, more than one locus      n   1624  AlleleRank 0.736 (0.711-0.759)  count prior 0.306 (0.291-0.321)  diff +0.430 (+0.406 to +0.452)
+
+B. headline weighted MRR (multi-allele share fixed at the test-set value) with and without the cross-locus peptides
+all test peptides                      n  31959  AlleleRank 0.713 (0.707-0.719)  count prior 0.243 (0.235-0.251)  diff +0.470 (+0.462 to +0.479)
+without cross-locus peptides           n  30335  AlleleRank 0.718 (0.713-0.724)  count prior 0.240 (0.233-0.248)  diff +0.478 (+0.469 to +0.487)
+   (the same, weighting each remaining group to its own share)
+without cross-locus peptides, own share n  30335  AlleleRank 0.712 (0.706-0.717)  count prior 0.240 (0.232-0.248)  diff +0.472 (+0.464 to +0.481)
+
+C. single-allele peptides only (no ambiguity about which allele)
+single-allele only                     n  26461  AlleleRank 0.693 (0.687-0.699)  count prior 0.237 (0.230-0.246)  diff +0.456 (+0.446 to +0.464)
+
+D. by number of known alleles (plain means)
+1 known allele                         n  26461  AlleleRank 0.693 (0.687-0.699)  count prior 0.237 (0.229-0.246)  diff +0.456 (+0.447 to +0.464)
+2 known alleles                        n   3802  AlleleRank 0.792 (0.781-0.804)  count prior 0.240 (0.224-0.259)  diff +0.552 (+0.535 to +0.569)
+3 known alleles                        n    979  AlleleRank 0.838 (0.817-0.857)  count prior 0.278 (0.260-0.297)  diff +0.560 (+0.534 to +0.585)
+>= 4 known alleles                     n    717  AlleleRank 0.864 (0.840-0.887)  count prior 0.409 (0.383-0.436)  diff +0.454 (+0.422 to +0.487)
+
+training split: 286961 positive HLA peptides, 66072 (23.0%) with more than one allele (the manuscript's 86,068 of 351,621 is counted on the whole table, so the numbers differ by design)
+
+POST HOC. This shows sensitivity, not correctness: if multi-allele labels were predicted by the source tools, leaving
+them out does not remove that. It shows whether the headline depends on them. Every value is a lower bound.

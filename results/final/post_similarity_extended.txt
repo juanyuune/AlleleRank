@@ -1,0 +1,44 @@
+training positive HLA peptides 286961; test peptides 31959; true multi-allele share 0.172
+length 8: 3233 test peptides vs 27712 training peptides done
+length 9: 15426 test peptides vs 145277 training peptides done
+length 10: 5693 test peptides vs 51050 training peptides done
+length 11: 3765 test peptides vs 32418 training peptides done
+length 12: 1749 test peptides vs 13964 training peptides done
+length 13: 1010 test peptides vs 8222 training peptides done
+length 14: 632 test peptides vs 4913 training peptides done
+length 15: 451 test peptides vs 3405 training peptides done
+
+checks (Table 4): distance 0 (exact match; must be 0): 0 | 1: 982 | 2: 2644 | >2: 28333
+nested (different-length training peptide contains or is contained in the test peptide): 4818 (15.1%)
+
+A. by exact minimum Hamming distance (same length)
+distance 1                         n    982 (  3.1%)  AlleleRank 0.778 (0.755-0.798)  count prior 0.347 (0.320-0.375)  diff +0.431 (+0.402 to +0.458)
+distance 2                         n   2644 (  8.3%)  AlleleRank 0.769 (0.756-0.781)  count prior 0.239 (0.228-0.251)  diff +0.529 (+0.514 to +0.544)
+distance 3                         n  11746 ( 36.8%)  AlleleRank 0.727 (0.721-0.734)  count prior 0.211 (0.204-0.217)  diff +0.517 (+0.509 to +0.525)
+distance 4                         n   8327 ( 26.1%)  AlleleRank 0.707 (0.699-0.716)  count prior 0.224 (0.215-0.232)  diff +0.484 (+0.474 to +0.494)
+distance 5                         n   4010 ( 12.5%)  AlleleRank 0.705 (0.693-0.717)  count prior 0.257 (0.245-0.269)  diff +0.448 (+0.433 to +0.464)
+distance >= 6                      n   4250 ( 13.3%)  AlleleRank 0.645 (0.625-0.663)  count prior 0.336 (0.312-0.361)  diff +0.309 (+0.287 to +0.331)
+
+B. cumulative: no training peptide of the same length within k substitutions (k = 2 is the last row of Table 4)
+no neighbour within 0              n  31959 (100.0%)  AlleleRank 0.713 (0.707-0.719)  count prior 0.243 (0.236-0.251)  diff +0.470 (+0.461 to +0.478)
+no neighbour within 1              n  30977 ( 96.9%)  AlleleRank 0.711 (0.705-0.717)  count prior 0.240 (0.233-0.248)  diff +0.472 (+0.463 to +0.480)
+no neighbour within 2              n  28333 ( 88.7%)  AlleleRank 0.706 (0.700-0.712)  count prior 0.240 (0.232-0.248)  diff +0.466 (+0.457 to +0.475)
+no neighbour within 3              n  16587 ( 51.9%)  AlleleRank 0.691 (0.681-0.699)  count prior 0.260 (0.249-0.272)  diff +0.430 (+0.418 to +0.442)
+no neighbour within 4              n   8260 ( 25.8%)  AlleleRank 0.674 (0.660-0.687)  count prior 0.298 (0.282-0.315)  diff +0.376 (+0.359 to +0.393)
+no neighbour within 5              n   4250 ( 13.3%)  AlleleRank 0.645 (0.625-0.663)  count prior 0.336 (0.314-0.360)  diff +0.309 (+0.286 to +0.331)
+
+C. by maximum identity to a same-length training peptide (1 - distance / length)
+identity >= 0.90                   n    323 (  1.0%)  AlleleRank 0.784 (0.742-0.825)  count prior 0.449 (0.396-0.501)  diff +0.335 (+0.288 to +0.384)
+0.80 <= identity < 0.90            n    929 (  2.9%)  AlleleRank 0.769 (0.747-0.792)  count prior 0.302 (0.278-0.327)  diff +0.468 (+0.441 to +0.496)
+0.70 <= identity < 0.80            n   3185 ( 10.0%)  AlleleRank 0.773 (0.762-0.784)  count prior 0.248 (0.237-0.261)  diff +0.525 (+0.511 to +0.539)
+0.60 <= identity < 0.70            n  14680 ( 45.9%)  AlleleRank 0.729 (0.723-0.735)  count prior 0.219 (0.213-0.226)  diff +0.510 (+0.503 to +0.518)
+identity < 0.60                    n  12842 ( 40.2%)  AlleleRank 0.674 (0.664-0.684)  count prior 0.259 (0.248-0.272)  diff +0.415 (+0.401 to +0.428)
+
+D. nested peptides (different length) and peptides with neither a close same-length nor a nested relative
+nested                             n   4818 ( 15.1%)  AlleleRank 0.697 (0.685-0.709)  count prior 0.267 (0.248-0.288)  diff +0.430 (+0.411 to +0.448)
+not nested                         n  27141 ( 84.9%)  AlleleRank 0.716 (0.709-0.722)  count prior 0.238 (0.232-0.246)  diff +0.478 (+0.469 to +0.486)
+no neighbour within 2 and not nested n  24010 ( 75.1%)  AlleleRank 0.708 (0.702-0.715)  count prior 0.235 (0.227-0.242)  diff +0.473 (+0.465 to +0.482)
+no neighbour within 4 and not nested n   6309 ( 19.7%)  AlleleRank 0.672 (0.657-0.687)  count prior 0.288 (0.273-0.305)  diff +0.384 (+0.365 to +0.401)
+
+POST HOC. Distance is measured to training POSITIVE peptides only, substitutions only (no gaps). A model that learned
+peptide-allele motifs should not need close relatives; a falling curve would say it does. Every value is a lower bound.

@@ -1,0 +1,6 @@
+test positive HLA peptides 31959 (expect 31,959); pairs 39694 (expect 39,694)
+mass_spec (assigned alleles) peptides  26512 ( 83.0%)   pairs  32028 ( 80.7%)
+affinity                     peptides     90 (  0.3%)   pairs     70 (  0.2%)
+by_pmid samples (class I)    peptides  15014 ( 47.0%)   pairs  18036 ( 45.4%)
+union of the three           peptides  28746 ( 89.9%)   pairs  34962 ( 88.1%)
+mass_spec rows 745146 affinity rows 249802 by_pmid class I rows 598400

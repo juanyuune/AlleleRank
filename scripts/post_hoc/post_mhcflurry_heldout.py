@@ -13,7 +13,7 @@ Output: printed (use tee). Subsets: all; not in table NAME (for each table); not
 Weighting: share='true' keeps the multi-allele share at the test-set value (rule i); share='own' is a plain mean inside
 the subset. A subset chosen by overlap is not a random sample, so read both. Intervals: cluster bootstrap over source proteins.
 Check first: the overlap shares printed here must match the manuscript (83.0% of test peptides in the mass-spectrometry
-table; 80.7% of pairs; 89.9% and 88.1% with the other two tables). If they do not, stop and find out why.
+table; 80.7% of pairs; 89.9% of peptides with the other two tables; the 88.1% of pairs comes from scripts/mhcflurry_overlap.py, which matches the by-sample table by sample alleles). If they do not, stop and find out why.
 
   python scripts/post_hoc/post_mhcflurry_heldout.py --tables ms=PATH aff=PATH sample=PATH \
       --tags full_noflank_rank_s0 full_noflank_rank_s1 full_noflank_rank_s2 | tee results/final/post_mhcflurry_heldout.txt

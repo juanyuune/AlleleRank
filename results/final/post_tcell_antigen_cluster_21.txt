@@ -1,0 +1,20 @@
+
+=== subset all: 11523 peptides ===
+  AlleleRank                 resampling peptides  +0.685 (+0.679 to +0.691)
+  count prior                resampling peptides  +0.288 (+0.284 to +0.292)
+  AlleleRank - count prior   resampling peptides  +0.397 (+0.392 to +0.403)
+  column 21: 4836 clusters; peptides without a value (own cluster) 3409 (29.6%); largest cluster 968 peptides (8.4%)
+  AlleleRank                 resampling column 21: +0.685 (+0.657 to +0.708)
+  count prior                resampling column 21: +0.288 (+0.263 to +0.309)
+  AlleleRank - count prior   resampling column 21: +0.397 (+0.380 to +0.413)
+
+=== subset strict: 4314 peptides ===
+  AlleleRank                 resampling peptides  +0.659 (+0.649 to +0.669)
+  count prior                resampling peptides  +0.277 (+0.270 to +0.284)
+  AlleleRank - count prior   resampling peptides  +0.382 (+0.372 to +0.391)
+  column 21: 2134 clusters; peptides without a value (own cluster) 1609 (37.3%); largest cluster 649 peptides (15.0%)
+  AlleleRank                 resampling column 21: +0.659 (+0.635 to +0.682)
+  count prior                resampling column 21: +0.277 (+0.261 to +0.290)
+  AlleleRank - count prior   resampling column 21: +0.382 (+0.358 to +0.402)
+
+POST HOC. Intervals omit seed variance. If one antigen dominates the set, the clustered interval will be wide: say so.

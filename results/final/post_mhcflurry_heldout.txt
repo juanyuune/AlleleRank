@@ -1,0 +1,82 @@
+table ms       rows    745146 | test peptides in table  26512 (83.0%) | test peptide-allele pairs in table 32028/39694 (80.7%)
+table all      rows    994948 | test peptides in table  26521 (83.0%) | test peptide-allele pairs in table 32035/39694 (80.7%)
+table sample: filter mhc_class=I kept 2508928 of 2713552 rows
+table sample   rows   2508928 | test peptides in table  14946 (46.8%)
+test peptides in ANY table: 28746 (89.9%); in none: 3213 (10.1%)
+31959 test peptides, true multi-allele share 0.172; 5426 source proteins; AlleleRank = mean of 3 seeds; intervals resample source proteins and omit seed variance
+
+=== weighting: multi-allele share fixed at the test-set value ===
+all test peptides: n 31959 (multi-allele 5498, own share 0.172; source proteins 5426)
+    MRR AlleleRank     0.713 (0.707-0.719)
+    MRR MHCflurry 2.0  0.511 (0.505-0.517)
+    MRR count prior    0.243 (0.236-0.251)
+    AlleleRank - MHCflurry   +0.202 (+0.197 to +0.207)
+    AlleleRank - count prior +0.470 (+0.461 to +0.479)
+    top-1  AlleleRank 0.590   MHCflurry 0.357
+not in table 'ms': n 5447 (multi-allele 262, own share 0.048; source proteins 2292)
+    MRR AlleleRank     0.675 (0.664-0.687)
+    MRR MHCflurry 2.0  0.427 (0.416-0.439)
+    MRR count prior    0.141 (0.135-0.148)
+    AlleleRank - MHCflurry   +0.248 (+0.237 to +0.260)
+    AlleleRank - count prior +0.534 (+0.523 to +0.546)
+    top-1  AlleleRank 0.547   MHCflurry 0.270
+not in table 'all': n 5438 (multi-allele 260, own share 0.048; source proteins 2285)
+    MRR AlleleRank     0.675 (0.663-0.687)
+    MRR MHCflurry 2.0  0.427 (0.415-0.439)
+    MRR count prior    0.141 (0.134-0.147)
+    AlleleRank - MHCflurry   +0.248 (+0.237 to +0.260)
+    AlleleRank - count prior +0.535 (+0.523 to +0.547)
+    top-1  AlleleRank 0.547   MHCflurry 0.270
+not in table 'sample': n 17013 (multi-allele 1380, own share 0.081; source proteins 4000)
+    MRR AlleleRank     0.714 (0.707-0.722)
+    MRR MHCflurry 2.0  0.474 (0.466-0.482)
+    MRR count prior    0.345 (0.333-0.358)
+    AlleleRank - MHCflurry   +0.240 (+0.233 to +0.248)
+    AlleleRank - count prior +0.369 (+0.357 to +0.382)
+    top-1  AlleleRank 0.594   MHCflurry 0.319
+not in ANY table (primary): n 3213 (multi-allele 96, own share 0.030; source proteins 1697)
+    MRR AlleleRank     0.616 (0.599-0.634)
+    MRR MHCflurry 2.0  0.364 (0.347-0.381)
+    MRR count prior    0.167 (0.156-0.179)
+    AlleleRank - MHCflurry   +0.253 (+0.235 to +0.269)
+    AlleleRank - count prior +0.449 (+0.432 to +0.466)
+    top-1  AlleleRank 0.473   MHCflurry 0.206
+=== weighting: plain mean inside the subset ===
+all test peptides: n 31959 (multi-allele 5498, own share 0.172; source proteins 5426)
+    MRR AlleleRank     0.713 (0.707-0.719)
+    MRR MHCflurry 2.0  0.511 (0.505-0.517)
+    MRR count prior    0.243 (0.235-0.251)
+    AlleleRank - MHCflurry   +0.202 (+0.197 to +0.208)
+    AlleleRank - count prior +0.470 (+0.462 to +0.479)
+    top-1  AlleleRank 0.590   MHCflurry 0.357
+not in table 'ms': n 5447 (multi-allele 262, own share 0.048; source proteins 2292)
+    MRR AlleleRank     0.671 (0.661-0.682)
+    MRR MHCflurry 2.0  0.427 (0.417-0.438)
+    MRR count prior    0.141 (0.136-0.147)
+    AlleleRank - MHCflurry   +0.244 (+0.234 to +0.254)
+    AlleleRank - count prior +0.530 (+0.520 to +0.540)
+    top-1  AlleleRank 0.544   MHCflurry 0.274
+not in table 'all': n 5438 (multi-allele 260, own share 0.048; source proteins 2285)
+    MRR AlleleRank     0.671 (0.661-0.681)
+    MRR MHCflurry 2.0  0.427 (0.417-0.438)
+    MRR count prior    0.141 (0.136-0.147)
+    AlleleRank - MHCflurry   +0.244 (+0.234 to +0.254)
+    AlleleRank - count prior +0.530 (+0.519 to +0.540)
+    top-1  AlleleRank 0.544   MHCflurry 0.275
+not in table 'sample': n 17013 (multi-allele 1380, own share 0.081; source proteins 4000)
+    MRR AlleleRank     0.708 (0.701-0.715)
+    MRR MHCflurry 2.0  0.463 (0.456-0.470)
+    MRR count prior    0.336 (0.325-0.348)
+    AlleleRank - MHCflurry   +0.245 (+0.237 to +0.251)
+    AlleleRank - count prior +0.372 (+0.359 to +0.383)
+    top-1  AlleleRank 0.587   MHCflurry 0.310
+not in ANY table (primary): n 3213 (multi-allele 96, own share 0.030; source proteins 1697)
+    MRR AlleleRank     0.620 (0.606-0.635)
+    MRR MHCflurry 2.0  0.363 (0.351-0.376)
+    MRR count prior    0.164 (0.156-0.172)
+    AlleleRank - MHCflurry   +0.257 (+0.244 to +0.270)
+    AlleleRank - count prior +0.456 (+0.444 to +0.468)
+    top-1  AlleleRank 0.484   MHCflurry 0.208
+
+POST HOC: made after the AlleleRank test results were known. The subset is defined by MHCflurry's training data, not by
+anything about AlleleRank. Report whatever it shows. Every value is a lower bound (an allele without a label is untested).
