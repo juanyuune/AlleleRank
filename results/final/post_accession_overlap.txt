@@ -1,0 +1,14 @@
+train source proteins (HLA positives): 47844; test source proteins: 5453
+exact accession overlap: 0
+test accessions whose base accession is also a training base accession: 556 (10.2% of test accessions)
+
+test peptides: 31959; overlapping 4778 (15.0%); non-overlapping 27181
+source proteins in the non-overlapping subset: 4870; in the overlapping subset: 556
+
+weighted MRR (multi-allele share fixed at the test-set value)
+all test peptides                  n  31959  multi-allele share 0.172  AlleleRank 0.713 (0.707-0.719)  count prior 0.243 (0.235-0.251)  diff +0.470 (+0.462 to +0.479)
+without base-accession overlap     n  27181  multi-allele share 0.171  AlleleRank 0.712 (0.705-0.719)  count prior 0.250 (0.242-0.259)  diff +0.462 (+0.452 to +0.471)
+with base-accession overlap        n   4778  multi-allele share 0.177  AlleleRank 0.718 (0.705-0.730)  count prior 0.201 (0.187-0.218)  diff +0.517 (+0.495 to +0.535)
+
+POST HOC. The split itself is unchanged. This only shows whether peptides whose source protein has a training namesake
+score differently from the rest. It does not remove other homologues (sequence identity was not measured).
