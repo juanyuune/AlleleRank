@@ -2,7 +2,7 @@
 
 CPU only. Nothing is re-trained or re-scored. Run from the repository root; the score files `results/final/testall_*.npz` come from the
 Zenodo deposit (doi 10.5281/zenodo.25011536) and `derived/el_train_dedup_split.csv` from `scripts/build_splits.py`.
-First tested on synthetic data. `post_mhcflurry_heldout.py`, `post_multiallele_sensitivity.py` and `post_similarity_extended.py` were then run on the real files (11-12 December 2026); `post_tcell_antigen_cluster.py` has not been run. Run the printed checks first and compare them with the manuscript.
+First tested on synthetic data. `post_mhcflurry_heldout.py`, `post_multiallele_sensitivity.py` and `post_similarity_extended.py` were then run on the real files (11-12 December 2026); `post_tcell_antigen_cluster.py` was run on 12 December 2026 with columns 21 (parent protein) and 23 (source organism). Run the printed checks first and compare them with the manuscript.
 
 | Script | Question | Checks it prints (must match the manuscript) |
 |---|---|---|
