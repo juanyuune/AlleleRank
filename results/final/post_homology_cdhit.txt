@@ -1,0 +1,22 @@
+sequences: train proteins 43996/45466 (96.8%), test proteins 5236/5420 (96.6%)
+test peptides with a sequence for their source protein: 31352 of 31959 (98.1%)
+
+weighted MRR (multi-allele share fixed at the test-set value; source-protein cluster bootstrap)
+peptides with a sequence, all
+  all with a sequence                n  31352  multi-allele share 0.173  AlleleRank 0.713 (0.707-0.719)  count prior 0.241 (0.234-0.248)  diff +0.472 (+0.463 to +0.480)
+
+threshold 90% identity (28822 clusters): test source proteins with a homologue in training 3251, without 1963
+  has a homologue in training        n  23552  multi-allele share 0.175  AlleleRank 0.713 (0.706-0.720)  count prior 0.226 (0.219-0.235)  diff +0.487 (+0.477 to +0.497)
+  no homologue in training           n   7800  multi-allele share 0.164  AlleleRank 0.711 (0.697-0.723)  count prior 0.283 (0.267-0.301)  diff +0.428 (+0.409 to +0.446)
+
+threshold 50% identity (15545 clusters): test source proteins with a homologue in training 4648, without 566
+  has a homologue in training        n  29313  multi-allele share 0.172  AlleleRank 0.715 (0.708-0.721)  count prior 0.241 (0.233-0.249)  diff +0.474 (+0.465 to +0.483)
+  no homologue in training           n   2039  multi-allele share 0.180  AlleleRank 0.685 (0.662-0.705)  count prior 0.244 (0.228-0.263)  diff +0.440 (+0.412 to +0.466)
+
+threshold 40% identity (13462 clusters): test source proteins with a homologue in training 4797, without 417
+  has a homologue in training        n  29902  multi-allele share 0.173  AlleleRank 0.714 (0.707-0.721)  count prior 0.241 (0.233-0.250)  diff +0.473 (+0.463 to +0.481)
+  no homologue in training           n   1450  multi-allele share 0.175  AlleleRank 0.691 (0.671-0.713)  count prior 0.234 (0.216-0.255)  diff +0.458 (+0.429 to +0.485)
+
+POST HOC. The split itself is unchanged and nothing was retrained. Isoforms and versions are represented by one sequence,
+proteins without a sequence are left out, and training proteins without a sequence cannot reveal a homologue, so the
+'no homologue' groups may still contain peptides with a homologue. CD-HIT below about 50% identity is approximate.
