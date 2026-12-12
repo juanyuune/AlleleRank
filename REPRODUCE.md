@@ -4,6 +4,8 @@ Run every command from the repository root. `Status` says how the link was estab
 **stated** = written in the script's docstring; **inferred** = from file names or docstrings, to be confirmed by the authors.
 Commands are filled in from the authors' original run scripts (see "Commands" at the end).
 
+`results/rankscores_m500_prot.npz` and `results/ard_sample.csv` list MUNIS test peptides and are not tracked (manuscript Section 3.8). They are outputs of `rank_alleles.py` and `ard_make_sample.py`; run those first, after downloading the MUNIS tables (`data/README_data.md`), before any script that reads them.
+
 | Manuscript item | Script(s) | Main inputs | Main outputs | Status |
 |---|---|---|---|---|
 | Table 1 splits and counts | `build_splits.py`, `stage12_report.py` | `data/el_train.csv` | `derived/el_train_dedup_split.csv`, `results/splits_report.txt` | build_splits stated; stage12_report inferred |
