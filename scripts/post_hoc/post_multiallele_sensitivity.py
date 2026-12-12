@@ -1,6 +1,6 @@
 """POST HOC. How much do the test results depend on how multi-allele labels were assigned?
 
-MUNIS does not say how alleles were assigned to peptides from multi-allelic samples (manuscript Section 3.9, item 3), and
+MUNIS does not say how alleles were assigned to peptides from multi-allelic samples (manuscript Section 3.8, limitation 3), and
 this cannot be recovered from the table. What can be done is to show how the headline numbers behave when the least certain
 labels are left out. Groups of test peptides by their known-allele set (known alleles = val + test positives, as everywhere):
   single       : one known allele
