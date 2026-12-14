@@ -3,9 +3,10 @@ message: "If you use this software, please cite it using the metadata below; the
 title: "AlleleRank: peptide-to-allele ranking for HLA class I"
 type: software
 license: MIT
+version: "v1.0.0"
+date-released: "2026-12-11"
 repository-code: "https://github.com/juanyuune/AlleleRank"
 authors:
-  # Order and name splitting follow the current manuscript draft; the authors must confirm both.
   - family-names: "Yuune"
     given-names: "Juan Peter Timothy"
     affiliation: "Department of Computer Science and Engineering, Yuan Ze University, Chung-Li, Taiwan"
