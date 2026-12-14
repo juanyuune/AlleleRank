@@ -10,14 +10,14 @@ Three tables are matched:
 The union of the three gives the 89.9% of peptides and the 88.1% of pairs reported in the manuscript.
 The post hoc held-out analysis (scripts/post_hoc/post_mhcflurry_heldout.py) uses the annotated by-sample table instead.
 
-    python scripts/mhcflurry_overlap.py | tee results/final/mhcflurry_overlap.txt
+    python scripts/mhcflurry_overlap.py --mhcflurry_dir <folder> | tee results/final/mhcflurry_overlap.txt
 """
 import argparse
 import pandas as pd
 
 ap = argparse.ArgumentParser()
-ap.add_argument("--mhcflurry_dir", default="/root/.local/share/mhcflurry/4/2.3.0/data_curated/",
-                help="folder with the MHCflurry 2.0 curated tables")
+ap.add_argument("--mhcflurry_dir", required=True,
+                help="folder with the MHCflurry 2.0 curated tables (the data_curated folder of the downloaded release)")
 ap.add_argument("--data", default="derived/el_train_dedup_split.csv")
 args = ap.parse_args()
 D = args.mhcflurry_dir.rstrip("/") + "/"
