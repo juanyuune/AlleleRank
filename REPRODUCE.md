@@ -18,8 +18,8 @@ Commands are filled in from the authors' original run scripts (see "Commands" at
 | Table 7 AlleleRank vs ARDisplay-I | `ard_make_sample.py`, `ard_run.py` (ard env), `ard_score_compare.py`, `ard_tie_check.py` | `docs/ard_comparison_rules.md`, saved scores | `results/ard_*.{csv,npy,json,txt}` | stated (manuscript names these scripts) |
 | Supplementary Table S1 (full-data models, seeds 0-2) | `tune_pair_prior.py`, `supplementary/tables11_12_w1.py`, `supplementary/weighted_tables.py`, `supplementary/paired_final_v2.py` | score files of the `full_*` models on the validation peptides (`results/final_list0/rescore_pp/`) | printed | inferred (mapped from the caption and the docstrings) |
 | Supplementary Table S2 (ranking vs pair-wise loss, five folds) | `run/06_five_fold_comparisons.sh`, `cv_weighted_full.py`, `supplementary/weighted_tables.py`, `supplementary/prior5.py` | `rescore_pp_whole/` files of `s4_h500_f*` and `l_rank_f*` | `results/cv_weighted_S3.csv` (the file keeps its earlier label), printed | cv_weighted_full stated; rest inferred |
-| Supplementary Table S3 (architecture search, four stages) | `search.py`, `cv_summary.py`, `audit/s4_*.py` | per-fold run files in `results/search/` | printed | inferred; not checked against the caption |
-| Supplementary Table S4 (backbones, folds 0 and 1) | `run/05_plm_comparison.sh`, `run/06_five_fold_comparisons.sh`, `cv_weighted_full.py` | `rescore_pp_whole/` files of `l_rank`, `nomcnn_rank`, `r8_rank_esmrand`, `e35_rank`, `fz8_rank`, `fz35_rank`, `fzank_rank` | `results/cv_weighted_S4.csv` | cv_weighted_full stated; rest inferred |
+| Supplementary Table S3 (architecture search, four stages) | `search.py`, `cv_summary.py`, `audit/s4_*.py` | per-fold run files in `results/search/` | printed | inferred; every value of the table was checked on 13 December 2026 against `results/search/parameter_report.md` and `results_mcnn_all.csv` in the authors' work folder (not in this repository); the script that wrote the report was not identified |
+| Supplementary Table S4 (backbones, folds 0 and 1) | `run/05_plm_comparison.sh`, `run/06_five_fold_comparisons.sh`, `cv_weighted_full.py` | `rescore_pp_whole/` files of `l_rank`, `nomcnn_rank`, `r8_rank_esmrand`, `e35_rank`, `fz8_rank`, `fz35_rank`, `fzank_rank` | `results/cv_weighted_S4.csv` | cv_weighted_full stated; rest inferred; the MRR and MRR + prior columns were checked against `results/cv_weighted_S4.csv` on 13 December 2026 |
 | Plain head vs MCNN head, five folds (table not identified) | `supplementary/plain5.py` | `rescore_pp_whole/nomcnn_rank_f*` and `l_rank_f*` | printed | inferred |
 | Counts quoted in the text | `overlap_check.py` (IEDB overlap), `multi_check.py` (multi-allele counts), `tcell_restriction_check.py` (restriction counts) | `data/*.csv` | printed | stated |
 
@@ -68,6 +68,8 @@ The plotting code for Figures 3 to 5 is not included in this repository. The fig
 ## Checks made so far
 
 On 11 December 2026 every script file named in this document was confirmed to exist in the repository (file names only). No script was re-run for this check, so the rows marked "inferred" remain unconfirmed until the authors run them.
+
+On 13 December 2026 four items were checked against saved files, without re-running scripts: the split counts of Table 1 against the split report in the authors' work folder (`results/stage12_report.txt`); the plain mean over peptides in Table 5 by reading `combine_tcell.py`; every value of Supplementary Table S3 (see its row); and the MRR columns of Supplementary Table S4 (see its row).
 
 ## Where the per-peptide score files live
 
