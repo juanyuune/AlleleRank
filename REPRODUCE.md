@@ -42,6 +42,16 @@ Further commands, rebuilt from the arguments saved in each run's `run_<tag>.json
 | five-fold baseline, ranking loss and ablations | `run/06_five_fold_comparisons.sh` | `results/search/`, `results/loss/`, `results/plm/`, each with `rescore_pp_whole/` |
 | test scoring | `run/07_test_scoring.sh` | `results/final/testall_<tag>.npz`, `results/final/testall_mhcflurry.npz` |
 
+## Figures 3 to 5
+The plotting code for Figures 3 to 5 is not included in this repository. The figures show values that are reported elsewhere: in rows of the table above or in the result files named here. This mapping was read from the figure captions and the manuscript text; it has not been traced to plotting code.
+
+| Figure | Values shown | Where the values are |
+|---|---|---|
+| 3a | Weighted MRR with 95% CIs on all 31,959 test peptides | Table 3 row above |
+| 3b | Paired MRR differences, validation and test | Supplementary Table S1 row above; the test comparison in Section 3.2 of the manuscript |
+| 4 | Weighted test MRR by distance to the nearest training peptide | Table 4 row above |
+| 5 | Test peptides with and without a training homologue (CD-HIT, post hoc) | `scripts/post_hoc/post_homology_cdhit.py`, `results/final/post_homology_cdhit.txt` |
+
 ## Notes on Table 7 (ARDisplay-I)
 - ARDisplay-I is not part of this repository and is not redistributed. It is licensed by Ardigen S.A. for non-commercial use by members of publicly funded academic, education or research institutions, and the licence forbids passing the software to third parties. Obtain it yourself, accept its licence, and point `ard_run.py --model` at the local copy (default `~/tools/ardisplay-i`).
 - `ard_run.py` loads the model with `trust_remote_code=True`, which executes code shipped with the model. Read that code before running it.
