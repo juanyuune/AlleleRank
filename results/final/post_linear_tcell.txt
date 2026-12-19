@@ -1,0 +1,41 @@
+156 candidate alleles; T-cell table: 11523 peptides, strict subset 4314; seeds [0, 1, 2]; epochs 12; post hoc, CPU only
+
+training positives 286961 peptides / 407840 pairs; validation 5000 peptides; T-cell features ready
+
+softmax_multi seed 0: no prior epoch 12 (validation MRR 0.7549); tuned prior epoch 12, w 0 (validation 0.7549)  [68 s]
+softmax_multi seed 1: no prior epoch 12 (validation MRR 0.7538); tuned prior epoch 12, w 0 (validation 0.7538)  [131 s]
+softmax_multi seed 2: no prior epoch 12 (validation MRR 0.7554); tuned prior epoch 12, w 0 (validation 0.7554)  [188 s]
+softmax16 seed 0: no prior epoch 12 (validation MRR 0.7436); tuned prior epoch 12, w 0 (validation 0.7436)  [277 s]
+softmax16 seed 1: no prior epoch 10 (validation MRR 0.7423); tuned prior epoch 10, w 0 (validation 0.7423)  [365 s]
+softmax16 seed 2: no prior epoch 11 (validation MRR 0.7413); tuned prior epoch 11, w 0 (validation 0.7413)  [461 s]
+bce_dense seed 0: no prior epoch 12 (validation MRR 0.7110); tuned prior epoch 12, w 0 (validation 0.7110)  [514 s]
+bce_dense seed 1: no prior epoch 12 (validation MRR 0.7108); tuned prior epoch 12, w 0 (validation 0.7108)  [574 s]
+bce_dense seed 2: no prior epoch 12 (validation MRR 0.7108); tuned prior epoch 12, w 0 (validation 0.7108)  [632 s]
+
+======================================================================================================================
+T-CELL RESULTS (plain mean over peptides; 95% interval resamples peptides, probably too narrow; mean of seeds per peptide)
+
+--- subset all: 11523 peptides, multi-allele share 0.089
+  model                                                                      MRR   top-1   top-5  top-10            AlleleRank minus model   per-seed MRR
+  AlleleRank (mean of seeds)                                 0.685 (0.679-0.691)   0.573   0.823   0.891                                     0.688, 0.688, 0.680
+  count prior (from score_tcell.py)                          0.288 (0.284-0.292)   0.014   0.532   0.714         +0.397 (+0.392 to +0.403)
+  linear, softmax_multi, no prior                            0.680 (0.673-0.686)   0.563   0.821   0.893         +0.005 (+0.002 to +0.009)   0.681, 0.680, 0.679
+  linear, softmax_multi, tuned prior                         0.680 (0.673-0.686)   0.563   0.821   0.893         +0.005 (+0.002 to +0.009)   0.681, 0.680, 0.679
+  linear, softmax16, no prior                                0.679 (0.672-0.685)   0.560   0.821   0.894         +0.006 (+0.003 to +0.010)   0.676, 0.679, 0.680
+  linear, softmax16, tuned prior                             0.679 (0.672-0.685)   0.560   0.821   0.894         +0.006 (+0.003 to +0.010)   0.676, 0.679, 0.680
+  linear, bce_dense, no prior                                0.702 (0.695-0.708)   0.606   0.816   0.888         -0.017 (-0.020 to -0.013)   0.702, 0.702, 0.702
+  linear, bce_dense, tuned prior                             0.702 (0.695-0.708)   0.606   0.816   0.888         -0.017 (-0.020 to -0.013)   0.702, 0.702, 0.702
+
+--- subset strict: 4314 peptides, multi-allele share 0.065
+  model                                                                      MRR   top-1   top-5  top-10            AlleleRank minus model   per-seed MRR
+  AlleleRank (mean of seeds)                                 0.659 (0.648-0.669)   0.538   0.810   0.878                                     0.652, 0.662, 0.663
+  count prior (from score_tcell.py)                          0.277 (0.271-0.283)   0.019   0.498   0.710         +0.382 (+0.372 to +0.391)
+  linear, softmax_multi, no prior                            0.661 (0.649-0.672)   0.539   0.809   0.884         -0.002 (-0.008 to +0.005)   0.661, 0.661, 0.660
+  linear, softmax_multi, tuned prior                         0.661 (0.649-0.672)   0.539   0.809   0.884         -0.002 (-0.008 to +0.005)   0.661, 0.661, 0.660
+  linear, softmax16, no prior                                0.655 (0.644-0.666)   0.529   0.806   0.883         +0.004 (-0.002 to +0.010)   0.653, 0.657, 0.656
+  linear, softmax16, tuned prior                             0.655 (0.644-0.666)   0.529   0.806   0.883         +0.004 (-0.002 to +0.010)   0.653, 0.657, 0.656
+  linear, bce_dense, no prior                                0.680 (0.668-0.691)   0.577   0.800   0.872         -0.021 (-0.027 to -0.015)   0.680, 0.680, 0.680
+  linear, bce_dense, tuned prior                             0.680 (0.668-0.691)   0.577   0.800   0.872         -0.021 (-0.027 to -0.015)   0.680, 0.680, 0.680
+
+Notes: post hoc; the linear models are my own baselines trained on MUNIS training positives only; epoch and prior weight chosen on MUNIS
+validation peptides; the T-cell peptides were scored once per model and seed and not used for any choice. Intervals omit the seed spread.

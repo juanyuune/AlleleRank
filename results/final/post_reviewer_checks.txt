@@ -1,0 +1,176 @@
+31959 test peptides (5498 multi-allele, true share 0.172); 156 alleles; 5426 source proteins; boot 2000; post hoc, CPU only
+
+====================================================================================================
+SANITY: recomputed reciprocal rank (stable sort) vs the 'mrr' array saved in testall_<tag>.npz
+  full_noflank_rank_s0: weighted MRR saved 0.7091, recomputed 0.7091; peptides that differ 95; max |diff| 0.1667
+  full_noflank_rank_s1: weighted MRR saved 0.7199, recomputed 0.7198; peptides that differ 89; max |diff| 0.1667
+  full_noflank_rank_s2: weighted MRR saved 0.7103, recomputed 0.7103; peptides that differ 89; max |diff| 0.1667
+  (small differences come from ties: the saved arrays used an unstable sort, this script and the other post-hoc scripts a stable one)
+
+====================================================================================================
+TABLE 3 COMPLETED: weighted values on all test peptides, 95% CI over source proteins
+method                                                   MRR                   Top-1                   Top-5                  Top-10
+random ranking (exact expectation)       0.042 (0.042-0.042)     0.008 (0.008-0.008)     0.040 (0.040-0.041)     0.080 (0.079-0.081)
+AlleleRank (mean of seeds 0-2)           0.713 (0.707-0.719)     0.590 (0.583-0.597)     0.871 (0.865-0.877)     0.932 (0.927-0.937)
+pair-wise, no prior                      0.520 (0.514-0.525)     0.355 (0.350-0.361)     0.731 (0.725-0.737)     0.858 (0.853-0.863)
+pair-wise + tuned prior (w=1)            0.709 (0.703-0.715)     0.589 (0.582-0.595)     0.863 (0.857-0.868)     0.931 (0.927-0.934)
+count prior                              0.243 (0.236-0.251)     0.112 (0.104-0.121)     0.371 (0.361-0.381)     0.519 (0.509-0.528)
+MHCflurry 2.0                            0.511 (0.505-0.516)     0.357 (0.350-0.364)     0.701 (0.693-0.708)     0.835 (0.829-0.841)
+  nearest training peptide: Top-10 cannot be computed from saved scores (results/similarity_audit/baseline_nn_test.csv has no top-10 column).
+
+Paired differences in weighted MRR (same peptides, mean of seeds)
+  AlleleRank - pair-wise, no prior                  +0.193 (+0.188 to +0.198)
+  AlleleRank - pair-wise + tuned prior (w=1)        +0.004 (+0.002 to +0.006)
+  AlleleRank - count prior                          +0.470 (+0.461 to +0.479)
+  AlleleRank - MHCflurry 2.0                        +0.202 (+0.197 to +0.208)
+  (manuscript Section 3.2 reports AlleleRank - pair-wise + tuned prior = +0.0039 (+0.0016 to +0.0062) on the test set; compare the line above)
+
+Per-seed weighted MRR (the intervals above omit this spread)
+  AlleleRank (mean of seeds 0-2)       0.7091  0.7198  0.7103   mean 0.7131, SD 0.0059, range 0.0107
+  pair-wise, no prior                  0.5255  0.5205  0.5136   mean 0.5198, SD 0.0060, range 0.0120
+  pair-wise + tuned prior (w=1)        0.7175  0.7076  0.7026   mean 0.7092, SD 0.0076, range 0.0149
+  all nine seed-pair differences (AlleleRank seed i - pair-wise + prior seed j): min -0.0084, max +0.0172
+
+====================================================================================================
+VALIDATION-TEST OVERLAP: test peptides that are also validation peptides
+  shared peptides: 718 of 31959 (2.2%); 1,821 is the all-rows count that an earlier draft used
+
+  all test peptides: n = 31959, multi-allele share inside 0.172 (weights fix it at 0.172)
+    AlleleRank (mean of seeds 0-2)       weighted MRR 0.713 (0.707-0.719)
+    pair-wise + tuned prior (w=1)        weighted MRR 0.709 (0.703-0.715)
+    count prior                          weighted MRR 0.243 (0.236-0.251)
+    AlleleRank - pair-wise + prior       +0.004 (+0.002 to +0.006)
+
+  without the shared peptides: n = 31241, multi-allele share inside 0.153 (weights fix it at 0.172)
+    AlleleRank (mean of seeds 0-2)       weighted MRR 0.712 (0.705-0.718)
+    pair-wise + tuned prior (w=1)        weighted MRR 0.708 (0.702-0.713)
+    count prior                          weighted MRR 0.241 (0.234-0.250)
+    AlleleRank - pair-wise + prior       +0.004 (+0.002 to +0.006)
+
+  shared peptides only: n = 718, multi-allele share inside 1.000 (weights fix it at 0.172)
+    AlleleRank (mean of seeds 0-2)       weighted MRR 0.866 (0.847-0.885)
+    pair-wise + tuned prior (w=1)        weighted MRR 0.864 (0.844-0.883)
+    count prior                          weighted MRR 0.325 (0.297-0.353)
+    AlleleRank - pair-wise + prior       +0.002 (-0.010 to +0.015)
+
+  same without re-weighting (plain mean inside the subset)
+    AlleleRank (mean of seeds 0-2)       without shared 0.710 (0.703-0.716)
+    pair-wise + tuned prior (w=1)        without shared 0.706 (0.700-0.711)
+
+====================================================================================================
+ALLELE-LEVEL PERFORMANCE (point estimates; no intervals)
+  138 alleles have at least one test peptide; per-allele table written to /srv/jupyterlab/workspace/AlleleRank/work/results/final/post_alleles.csv
+  rr_allele = reciprocal rank of that allele itself among the 156; rr_best = best-known-allele reciprocal rank of the peptides listing it
+
+  macro averages over the 117 alleles with >= 10 test peptides (peptide-level weighted MRR for comparison: 0.713)
+                                          allele-specific RR      best-positive RR
+  AlleleRank (mean of seeds 0-2)                       0.440                 0.655
+  pair-wise + tuned prior (w=1)                        0.422                 0.639
+  count prior                                          0.046                 0.146
+
+  by training-count quartile of those alleles (rarest first); allele-specific / best-positive RR
+   Q1:  30 alleles, training positives 92-1309, test peptides 1999; AlleleRank 0.266/0.584; pair-wise + tuned prior 0.216/0.546; count prior 0.010/0.124
+   Q2:  29 alleles, training positives 1360-1980, test peptides 4436; AlleleRank 0.394/0.624; pair-wise + tuned prior 0.388/0.614; count prior 0.014/0.117
+   Q3:  29 alleles, training positives 1986-3431, test peptides 7080; AlleleRank 0.472/0.667; pair-wise + tuned prior 0.453/0.654; count prior 0.024/0.151
+   Q4:  29 alleles, training positives 3616-32252, test peptides 27147; AlleleRank 0.635/0.745; pair-wise + tuned prior 0.638/0.747; count prior 0.137/0.194
+
+  by locus
+   HLA-A:  33 alleles; AlleleRank 0.455/0.656; pair-wise + tuned prior 0.424/0.633; count prior 0.048/0.126
+   HLA-B:  62 alleles; AlleleRank 0.469/0.685; pair-wise + tuned prior 0.450/0.667; count prior 0.051/0.167
+   HLA-C:  22 alleles; AlleleRank 0.337/0.567; pair-wise + tuned prior 0.338/0.572; count prior 0.027/0.118
+  Spearman(log10 training positives, allele-specific RR), AlleleRank (mean of seeds 0-2): +0.685
+  Spearman(log10 training positives, allele-specific RR), pair-wise + tuned prior (w=1): +0.723
+  Spearman(log10 training positives, allele-specific RR), count prior: +1.000
+
+  alleles with the lowest allele-specific RR for AlleleRank (n_test >= 10):
+    allele  n_train  n_test  rr_allele[AlleleRank (mean of seeds 0-2)]
+HLA-C07:01     1035      65                                   0.094930
+HLA-C03:02      893      76                                   0.096562
+HLA-A24:06      222      19                                   0.099862
+HLA-C16:02      169      21                                   0.112313
+HLA-B27:06      974      69                                   0.136511
+HLA-B46:01     1839     176                                   0.145451
+HLA-C04:03      830      65                                   0.149453
+HLA-B35:08      358      29                                   0.149697
+HLA-B27:03      793      61                                   0.154917
+HLA-C02:02     1986     179                                   0.159790
+
+====================================================================================================
+RANKING METRICS BEYOND BEST-POSITIVE MRR (weighted; 95% CI over source proteins)
+method                                                  MRR                  Hit@5                 Hit@10               Recall@5              Recall@10                    MAP                nDCG@10  median best rank
+random ranking (expectation)            0.042 (0.042-0.042)    0.040 (0.040-0.041)    0.080 (0.079-0.081)    0.032 (0.032-0.032)    0.064 (0.064-0.064)                    n/a                    n/a                  
+AlleleRank (mean of seeds 0-2)          0.713 (0.707-0.719)    0.871 (0.865-0.877)    0.932 (0.928-0.937)    0.843 (0.837-0.850)    0.918 (0.913-0.923)    0.693 (0.687-0.699)    0.751 (0.745-0.757)               1.0
+pair-wise, no prior                     0.520 (0.514-0.525)    0.731 (0.725-0.737)    0.858 (0.852-0.863)    0.688 (0.682-0.694)    0.833 (0.827-0.839)    0.498 (0.492-0.502)    0.579 (0.574-0.584)               2.0
+pair-wise + tuned prior (w=1)           0.709 (0.703-0.715)    0.863 (0.857-0.868)    0.931 (0.927-0.934)    0.830 (0.825-0.836)    0.914 (0.910-0.918)    0.687 (0.681-0.693)    0.745 (0.740-0.750)               1.0
+count prior                             0.243 (0.235-0.251)    0.371 (0.361-0.381)    0.519 (0.509-0.529)    0.333 (0.323-0.343)    0.474 (0.464-0.484)    0.226 (0.219-0.234)    0.274 (0.266-0.281)              10.0
+MHCflurry 2.0                           0.511 (0.505-0.517)    0.701 (0.694-0.708)    0.835 (0.828-0.841)    0.658 (0.650-0.665)    0.806 (0.799-0.812)    0.488 (0.483-0.494)    0.564 (0.558-0.569)               2.0
+  Recall@k = share of a peptide's known alleles inside the first k; MAP and nDCG@10 use all known alleles (binary relevance).
+  Hit@k is the manuscript's 'top-k'; the median is of the best-positive rank over peptides (mean over seeds of the median).
+
+====================================================================================================
+ALLELE OFFSETS: how much of the ranking comes from a per-allele score level that does not depend on the peptide
+  mu_a = mean score of allele a over the test peptides (uses no label).  'implied prior' ranks every peptide by mu_a alone;
+  'centred' subtracts mu_a; 'z' also divides by the allele's SD; '+ prior' adds w * log(training count + 1) to the centred score.
+  Exploratory: w is not tuned here.
+
+  AlleleRank (mean of seeds 0-2)   Spearman(mean score, log count) per seed: +0.90, +0.84, +0.83
+     raw                            weighted MRR 0.713 (0.707-0.719)
+     implied prior only (mu_a)      weighted MRR 0.230 (0.224-0.236)   vs raw -0.483 (-0.491 to -0.476)
+     centred                        weighted MRR 0.535 (0.528-0.542)   vs raw -0.179 (-0.185 to -0.172)
+     z-scored                       weighted MRR 0.477 (0.470-0.483)   vs raw -0.237 (-0.242 to -0.231)
+     centred + 0.5 prior            weighted MRR 0.628 (0.622-0.635)   vs raw -0.085 (-0.089 to -0.080)
+     centred + 1 prior              weighted MRR 0.679 (0.672-0.685)   vs raw -0.034 (-0.037 to -0.031)
+
+  pair-wise, no prior   Spearman(mean score, log count) per seed: +0.02, +0.10, -0.01
+     raw                            weighted MRR 0.520 (0.514-0.525)
+     implied prior only (mu_a)      weighted MRR 0.120 (0.115-0.124)   vs raw -0.400 (-0.407 to -0.393)
+     centred                        weighted MRR 0.457 (0.451-0.463)   vs raw -0.063 (-0.066 to -0.060)
+     z-scored                       weighted MRR 0.471 (0.465-0.477)   vs raw -0.049 (-0.052 to -0.046)
+     centred + 0.5 prior            weighted MRR 0.600 (0.594-0.606)   vs raw +0.080 (+0.078 to +0.083)
+     centred + 1 prior              weighted MRR 0.661 (0.655-0.667)   vs raw +0.141 (+0.138 to +0.144)
+
+  pair-wise + tuned prior (w=1)   Spearman(mean score, log count) per seed: +0.88, +0.91, +0.86
+     raw                            weighted MRR 0.709 (0.703-0.715)
+     implied prior only (mu_a)      weighted MRR 0.229 (0.223-0.235)   vs raw -0.480 (-0.487 to -0.473)
+     centred                        weighted MRR 0.456 (0.450-0.462)   vs raw -0.253 (-0.259 to -0.247)
+     z-scored                       weighted MRR 0.470 (0.464-0.476)   vs raw -0.239 (-0.245 to -0.234)
+     centred + 0.5 prior            weighted MRR 0.600 (0.594-0.606)   vs raw -0.109 (-0.114 to -0.104)
+     centred + 1 prior              weighted MRR 0.661 (0.655-0.666)   vs raw -0.048 (-0.051 to -0.046)
+
+====================================================================================================
+MOTIF BASELINES trained on the training split only (no ESM-2, no MCNN)
+  training: 286961 peptides, 407840 peptide-allele pairs; encoded in 2 s
+  tuning: 5000 validation peptides, validation-split labels only
+    smoothing alpha   0.5: validation MRR (naive Bayes, six positions + length + prior) 0.7299
+    smoothing alpha     2: validation MRR (naive Bayes, six positions + length + prior) 0.7300
+    smoothing alpha     8: validation MRR (naive Bayes, six positions + length + prior) 0.7297
+    smoothing alpha    32: validation MRR (naive Bayes, six positions + length + prior) 0.7292
+    smoothing alpha   128: validation MRR (naive Bayes, six positions + length + prior) 0.7296
+  chosen alpha = 2 (validation only)
+    logistic regression epoch  1: validation MRR 0.5318
+    logistic regression epoch  2: validation MRR 0.6720
+    logistic regression epoch  3: validation MRR 0.7177
+    logistic regression epoch  4: validation MRR 0.7338
+    logistic regression epoch  5: validation MRR 0.7412
+    logistic regression epoch  6: validation MRR 0.7461
+    logistic regression epoch  7: validation MRR 0.7486
+    logistic regression epoch  8: validation MRR 0.7521
+    logistic regression epoch  9: validation MRR 0.7512
+    logistic regression epoch 10: validation MRR 0.7531
+    logistic regression epoch 11: validation MRR 0.7539
+    logistic regression epoch 12: validation MRR 0.7537
+  chosen epoch = 11 (validation only)
+
+  TEST (weighted MRR, 95% CI over source proteins); baselines were trained on the training split only
+  method                                                              weighted MRR                 Hit@5   minus AlleleRank
+  AlleleRank (mean of seeds 0-2)                               0.713 (0.707-0.719)   0.871 (0.865-0.877)
+  naive Bayes: N1-N3, C3-C1, length, prior                     0.728 (0.722-0.734)   0.873 (0.867-0.879)   +0.015 (+0.012 to +0.018)
+  naive Bayes: same, no prior (motif only)                     0.530 (0.523-0.536)   0.755 (0.747-0.763)   -0.184 (-0.190 to -0.177)
+  naive Bayes: anchors N2 + C1 only, prior                     0.604 (0.598-0.610)   0.768 (0.762-0.775)   -0.109 (-0.113 to -0.106)
+  length-conditioned prior                                     0.264 (0.258-0.271)   0.391 (0.382-0.400)   -0.449 (-0.457 to -0.441)
+  multinomial logistic regression, positional one-hot          0.753 (0.746-0.759)   0.891 (0.885-0.897)   +0.040 (+0.037 to +0.042)
+  (if a simple motif model came close to AlleleRank, the value of ESM-2 + MCNN would need re-examining; the lines above show how far apart they are)
+  baselines done in 20 s
+
+Notes: every analysis above is post hoc (added after the test split was scored); intervals omit training-seed variance;
+all values are lower bounds because an allele without a label is untested.

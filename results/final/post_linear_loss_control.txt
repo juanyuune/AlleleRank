@@ -1,0 +1,100 @@
+nohup: ignoring input
+31959 test peptides, 156 alleles, true multi share 0.172; seeds [0, 1, 2]; epochs 12; post hoc, CPU only
+
+training positives: 286961 peptides, 407840 pairs; encoded in 2 s
+released training rows: 2970739 (407840 positives, 2562899 decoy rows); encoded in 18 s
+validation: 5000 peptides (validation-split labels only); test features ready (19 s)
+
+=== bce_rows
+   seed 0: no prior: epoch 1, validation MRR 0.6449, test MRR 0.640 (0.630-0.647); tuned prior: epoch 1, w 0.5, validation 0.7138, test 0.709 (0.702-0.716)  [96 s]
+   seed 1: no prior: epoch 1, validation MRR 0.6424, test MRR 0.636 (0.628-0.646); tuned prior: epoch 2, w 0.5, validation 0.7129, test 0.710 (0.703-0.716)  [193 s]
+   seed 2: no prior: epoch 1, validation MRR 0.6392, test MRR 0.635 (0.626-0.644); tuned prior: epoch 1, w 0.5, validation 0.7121, test 0.709 (0.702-0.715)  [282 s]
+=== bce_dense
+   seed 0: no prior: epoch 12, validation MRR 0.7110, test MRR 0.705 (0.699-0.712); tuned prior: epoch 12, w 0, validation 0.7110, test 0.705 (0.698-0.712)  [7 s]
+   seed 1: no prior: epoch 12, validation MRR 0.7108, test MRR 0.706 (0.699-0.713); tuned prior: epoch 12, w 0, validation 0.7108, test 0.706 (0.699-0.712)  [14 s]
+   seed 2: no prior: epoch 12, validation MRR 0.7108, test MRR 0.706 (0.699-0.712); tuned prior: epoch 12, w 0, validation 0.7108, test 0.706 (0.699-0.713)  [21 s]
+=== softmax_multi
+   seed 0: no prior: epoch 12, validation MRR 0.7549, test MRR 0.753 (0.746-0.759); tuned prior: epoch 12, w 0, validation 0.7549, test 0.753 (0.746-0.759)  [9 s]
+   seed 1: no prior: epoch 12, validation MRR 0.7538, test MRR 0.752 (0.746-0.759); tuned prior: epoch 12, w 0, validation 0.7538, test 0.752 (0.746-0.759)  [17 s]
+   seed 2: no prior: epoch 12, validation MRR 0.7554, test MRR 0.753 (0.746-0.759); tuned prior: epoch 12, w 0, validation 0.7554, test 0.753 (0.746-0.759)  [27 s]
+=== softmax16
+   seed 0: no prior: epoch 12, validation MRR 0.7436, test MRR 0.738 (0.732-0.744); tuned prior: epoch 12, w 0, validation 0.7436, test 0.738 (0.732-0.744)  [12 s]
+   seed 1: no prior: epoch 10, validation MRR 0.7423, test MRR 0.738 (0.731-0.744); tuned prior: epoch 10, w 0, validation 0.7423, test 0.738 (0.731-0.744)  [24 s]
+   seed 2: no prior: epoch 11, validation MRR 0.7413, test MRR 0.737 (0.731-0.744); tuned prior: epoch 11, w 0, validation 0.7413, test 0.737 (0.731-0.744)  [36 s]
+=== softmax_multi_priorinit
+   seed 0: no prior: epoch 12, validation MRR 0.7543, test MRR 0.753 (0.746-0.760); tuned prior: epoch 12, w 0, validation 0.7543, test 0.753 (0.746-0.759)  [9 s]
+   seed 1: no prior: epoch 9, validation MRR 0.7532, test MRR 0.751 (0.745-0.758); tuned prior: epoch 9, w 0, validation 0.7532, test 0.751 (0.744-0.758)  [18 s]
+   seed 2: no prior: epoch 12, validation MRR 0.7550, test MRR 0.753 (0.747-0.760); tuned prior: epoch 12, w 0, validation 0.7550, test 0.753 (0.747-0.760)  [29 s]
+
+==============================================================================================================
+TEST RESULTS: weighted MRR (95% CI over source proteins; mean of seeds; per-seed values after the CI)
+  model                                                                 weighted MRR          minus AlleleRank   per-seed
+  AlleleRank (mean of seeds 0-2)                                 0.713 (0.707-0.719)                          
+  pair-wise + tuned prior (w=1), full-data                       0.709 (0.703-0.715) -0.004 (-0.006 to -0.001)
+  count prior                                                    0.243 (0.235-0.251) -0.470 (-0.479 to -0.461)
+  linear, bce_rows, no prior                                     0.637 (0.628-0.646) -0.076 (-0.083 to -0.070)   0.640, 0.636, 0.635
+  linear, bce_rows, tuned prior                                  0.709 (0.703-0.716) -0.004 (-0.007 to -0.001)   0.709, 0.710, 0.709
+  linear, bce_dense, no prior                                    0.706 (0.699-0.712) -0.007 (-0.010 to -0.005)   0.705, 0.706, 0.706
+  linear, bce_dense, tuned prior                                 0.706 (0.699-0.712) -0.007 (-0.010 to -0.005)   0.705, 0.706, 0.706
+  linear, softmax_multi, no prior                                0.753 (0.746-0.759) +0.040 (+0.037 to +0.042)   0.753, 0.752, 0.753
+  linear, softmax_multi, tuned prior                             0.753 (0.746-0.759) +0.040 (+0.037 to +0.042)   0.753, 0.752, 0.753
+  linear, softmax16, no prior                                    0.738 (0.731-0.744) +0.025 (+0.022 to +0.027)   0.738, 0.738, 0.737
+  linear, softmax16, tuned prior                                 0.738 (0.732-0.744) +0.025 (+0.022 to +0.027)   0.738, 0.738, 0.737
+  linear, softmax_multi_priorinit, no prior                      0.753 (0.746-0.759) +0.039 (+0.037 to +0.042)   0.753, 0.751, 0.753
+  linear, softmax_multi_priorinit, tuned prior                   0.753 (0.746-0.759) +0.039 (+0.037 to +0.042)   0.753, 0.751, 0.753
+
+LOSS EFFECT AT FIXED ARCHITECTURE (paired, same peptides; mean of seeds)
+  no prior     softmax_multi   - bce_dense       +0.047 (+0.044 to +0.049)
+  no prior     softmax_multi   - bce_rows        +0.116 (+0.110 to +0.121)
+  no prior     softmax16       - bce_dense       +0.032 (+0.030 to +0.034)
+  no prior     softmax16       - bce_rows        +0.101 (+0.095 to +0.107)
+  no prior     softmax16       - softmax_multi   -0.015 (-0.016 to -0.013)
+  tuned prior  softmax_multi   - bce_dense       +0.047 (+0.044 to +0.049)
+  tuned prior  softmax_multi   - bce_rows        +0.043 (+0.041 to +0.045)
+  tuned prior  softmax16       - bce_dense       +0.032 (+0.030 to +0.034)
+  tuned prior  softmax16       - bce_rows        +0.028 (+0.026 to +0.030)
+  tuned prior  softmax16       - softmax_multi   -0.015 (-0.016 to -0.014)
+  (the loss comparison is for a linear model with these features only; it says nothing about ESM-2 + MCNN)
+
+FREQUENCY OFFSET IN THE SCORES (models without added prior; mean score per allele over the test peptides)
+  variant                        Spearman(mean score, log count), per seed     MRR from mean score alone
+  bce_rows                                             -0.46, -0.47, -0.46           0.019, 0.019, 0.019
+  bce_dense                                            +0.93, +0.92, +0.93           0.237, 0.237, 0.237
+  softmax_multi                                        +0.93, +0.94, +0.94           0.240, 0.240, 0.240
+  softmax16                                            +0.92, +0.93, +0.93           0.233, 0.233, 0.233
+  softmax_multi_priorinit                              +0.95, +0.96, +0.95           0.240, 0.240, 0.240
+  count prior itself: MRR 0.243
+  chosen prior weights on validation (tuned-prior versions): bce_rows: 0.5,0.5,0.5; bce_dense: 0,0,0; softmax_multi: 0,0,0; softmax16: 0,0,0; softmax_multi_priorinit: 0,0,0
+
+==============================================================================================================
+WEIGHTED TEST MRR BY DISTANCE TO THE NEAREST TRAINING PEPTIDE (same-length training positives, Hamming distance)
+  model                                                         1 substitution (n=982)  2 substitutions (n=2644)   none within 2 (n=28333)
+  AlleleRank (mean of seeds 0-2)                                   0.778 (0.756-0.799)       0.768 (0.756-0.780)       0.706 (0.699-0.712)
+  pair-wise + tuned prior (w=1), full-data                         0.789 (0.767-0.810)       0.756 (0.743-0.769)       0.702 (0.696-0.709)
+  count prior                                                      0.347 (0.320-0.376)       0.239 (0.227-0.251)       0.240 (0.232-0.248)
+  linear, bce_rows, no prior                                       0.675 (0.648-0.703)       0.714 (0.698-0.729)       0.629 (0.619-0.638)
+  linear, bce_rows, tuned prior                                    0.778 (0.756-0.801)       0.770 (0.757-0.783)       0.702 (0.695-0.708)
+  linear, bce_dense, no prior                                      0.779 (0.754-0.802)       0.761 (0.748-0.775)       0.698 (0.691-0.705)
+  linear, bce_dense, tuned prior                                   0.779 (0.754-0.802)       0.761 (0.748-0.775)       0.698 (0.691-0.705)
+  linear, softmax_multi, no prior                                  0.816 (0.793-0.838)       0.807 (0.795-0.820)       0.746 (0.738-0.753)
+  linear, softmax_multi, tuned prior                               0.816 (0.793-0.839)       0.807 (0.795-0.819)       0.746 (0.738-0.753)
+  linear, softmax16, no prior                                      0.804 (0.782-0.827)       0.794 (0.782-0.807)       0.730 (0.723-0.737)
+  linear, softmax16, tuned prior                                   0.804 (0.783-0.827)       0.794 (0.782-0.807)       0.730 (0.724-0.737)
+  linear, softmax_multi_priorinit, no prior                        0.815 (0.792-0.837)       0.807 (0.795-0.819)       0.745 (0.738-0.752)
+  linear, softmax_multi_priorinit, tuned prior                     0.815 (0.792-0.838)       0.807 (0.795-0.819)       0.745 (0.739-0.753)
+
+  paired difference to AlleleRank inside each stratum
+  pair-wise + tuned prior (w=1), full-data                   -0.011 (-0.022 to -0.000) +0.012 (+0.006 to +0.019) +0.004 (+0.001 to +0.006)   (AlleleRank minus model)
+  count prior                                                +0.431 (+0.403 to +0.458) +0.529 (+0.514 to +0.545) +0.466 (+0.458 to +0.475)   (AlleleRank minus model)
+  linear, bce_rows, no prior                                 +0.102 (+0.081 to +0.125) +0.055 (+0.042 to +0.068) +0.077 (+0.070 to +0.085)   (AlleleRank minus model)
+  linear, bce_rows, tuned prior                              -0.001 (-0.014 to +0.013) -0.001 (-0.010 to +0.007) +0.004 (+0.001 to +0.008)   (AlleleRank minus model)
+  linear, bce_dense, no prior                                -0.001 (-0.014 to +0.011) +0.007 (-0.001 to +0.016) +0.008 (+0.005 to +0.010)   (AlleleRank minus model)
+  linear, bce_dense, tuned prior                             -0.001 (-0.013 to +0.011) +0.007 (-0.001 to +0.015) +0.008 (+0.005 to +0.010)   (AlleleRank minus model)
+  linear, softmax_multi, no prior                            -0.038 (-0.050 to -0.025) -0.039 (-0.048 to -0.030) -0.040 (-0.043 to -0.037)   (AlleleRank minus model)
+  linear, softmax_multi, tuned prior                         -0.038 (-0.051 to -0.026) -0.039 (-0.048 to -0.030) -0.040 (-0.043 to -0.037)   (AlleleRank minus model)
+  linear, softmax16, no prior                                -0.027 (-0.040 to -0.015) -0.026 (-0.035 to -0.017) -0.024 (-0.027 to -0.022)   (AlleleRank minus model)
+  linear, softmax16, tuned prior                             -0.027 (-0.039 to -0.014) -0.026 (-0.035 to -0.017) -0.024 (-0.027 to -0.021)   (AlleleRank minus model)
+  linear, softmax_multi_priorinit, no prior                  -0.038 (-0.050 to -0.025) -0.039 (-0.047 to -0.030) -0.040 (-0.043 to -0.037)   (AlleleRank minus model)
+  linear, softmax_multi_priorinit, tuned prior               -0.038 (-0.050 to -0.026) -0.039 (-0.047 to -0.030) -0.040 (-0.042 to -0.037)   (AlleleRank minus model)
+
+Notes: post hoc; seeds change initialisation and sampling only; intervals omit seed variance; all values are lower bounds.

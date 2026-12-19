@@ -1,0 +1,14 @@
+31959 test peptides, true multi share 0.172; post hoc; one new model (seed 0), one test scoring
+
+model                                                   weighted MRR   hit@1   hit@5  hit@10
+full_noflank_rank_s0 (1 epoch)                   0.709 (0.703-0.715)   0.582   0.871   0.934
+full_noflank_rank_s1 (1 epoch)                   0.720 (0.713-0.726)   0.601   0.874   0.934
+full_noflank_rank_s2 (1 epoch)                   0.710 (0.704-0.717)   0.587   0.869   0.929
+AlleleRank, mean of the 3 final seeds            0.713 (0.707-0.719)   0.590   0.871   0.932
+post_rank_e2_s0 (2 epochs)                       0.732 (0.726-0.738)   0.611   0.888   0.942
+
+paired differences (new minus ...)
+  vs final seed 0 (same seed, 1 epoch): +0.023 (+0.020 to +0.025)
+  vs mean of the 3 final seeds        : +0.019 (+0.016 to +0.021)
+
+reference (earlier post hoc runs): linear softmax over all alleles 0.753 (0.746-0.759); intervals omit seed variance
